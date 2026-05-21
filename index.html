@@ -1883,7 +1883,7 @@ input, textarea { font-family: inherit; border: none; outline: none; background:
   border-radius: 100px;
   z-index: 5;
 }
-.drink-body { padding: 18px 16px; flex: 1; min-height: 0; overflow-y: auto; }
+.drink-body { padding: 18px 16px; }
 .drink-body__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
 .drink-body__top h2 { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--espresso); letter-spacing: -.02em; line-height: 1.1; }
 .drink-body__price { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--espresso); white-space: nowrap; letter-spacing: -.02em; }
@@ -1926,7 +1926,9 @@ input, textarea { font-family: inherit; border: none; outline: none; background:
   padding: 12px 16px 16px;
   border-top: 1px solid var(--line);
   background: var(--paper);
-  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
 }
 .qty {
   display: flex;
