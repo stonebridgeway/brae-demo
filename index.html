@@ -1,0 +1,4115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brae Coffee — заказ кофе без очереди</title>
+<meta name="description" content="Brae Coffee: спешелти-кофейни в Москве, предзаказ в Telegram Mini App, QR-карта бонусов и свежая обжарка каждую неделю.">
+<meta name="theme-color" content="#F7F1E8">
+<meta property="og:title" content="Brae Coffee — кофе готов, когда вы приходите">
+<meta property="og:description" content="Закажите кофе заранее, заберите без очереди и копите бонусы в Telegram Mini App.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' rx='18' fill='%23221A14'/%3E%3Cpath d='M18 24h23v13a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9V24Z' fill='%23F7F1E8'/%3E%3Cpath d='M41 28h3a5 5 0 0 1 0 10h-3' fill='none' stroke='%23F7F1E8' stroke-width='4'/%3E%3Cpath d='M22 18c2-4 7-4 9 0 2-4 7-4 9 0' fill='none' stroke='%23B85D45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   DESIGN SYSTEM
+   ───────────────────────────────────────── */
+:root {
+  --cream:      #F7F1E8;
+  --cream-2:    #E9DFCF;
+  --paper:      #FFFCF7;
+  --ink:        #241B14;
+  --ink-2:      #5A4A3B;
+  --ink-3:      #837466;
+  --espresso:   #35251B;
+  --espresso-2: #121C18;
+  --terra:      #B85D45;
+  --terra-2:    #944833;
+  --leaf:       #486B55;
+  --leaf-2:     #DCE7DE;
+  --fjord:      #274147;
+  --mist:       #E6ECE7;
+  --gold:       #CDA36F;
+  --line:       rgba(36,27,20,.1);
+  --line-2:     rgba(36,27,20,.18);
+
+  --r-s: 8px;
+  --r:   14px;
+  --r-l: 20px;
+  --r-xl:28px;
+
+  --sh-soft: 0 1px 3px rgba(36,27,20,.04), 0 8px 24px rgba(36,27,20,.06);
+  --sh-card: 0 2px 8px rgba(36,27,20,.06), 0 20px 48px rgba(18,28,24,.1);
+  --sh-deep: 0 32px 64px rgba(18,28,24,.28);
+
+  --display: 'Fraunces', Georgia, serif;
+  --sans:    'Outfit', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --photo-hero-interior: url("https://images.pexels.com/photos/2467287/pexels-photo-2467287.jpeg?auto=compress&cs=tinysrgb&w=1600");
+  --photo-hero-barista: url("https://images.pexels.com/photos/7709077/pexels-photo-7709077.jpeg?auto=compress&cs=tinysrgb&w=1300");
+  --photo-latte-art: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=82");
+  --photo-espresso: url("https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=1200&q=82");
+  --photo-filter-v60: url("https://images.pexels.com/photos/29619144/pexels-photo-29619144.jpeg?auto=compress&cs=tinysrgb&w=1200");
+  --photo-cold-coffee: url("https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1200&q=82");
+  --photo-matcha: url("https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=1200&q=82");
+  --photo-croissant: url("https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=82");
+  --photo-beans-roastery: url("https://images.pexels.com/photos/11729510/pexels-photo-11729510.jpeg?auto=compress&cs=tinysrgb&w=1200");
+  --photo-storefront: url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=82");
+  --photo-pickup-counter: url("https://images.pexels.com/photos/18995445/pexels-photo-18995445.jpeg?auto=compress&cs=tinysrgb&w=1400");
+  --photo-cafe-tables: url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=82");
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  background:
+    linear-gradient(180deg, rgba(230,236,231,.62) 0%, rgba(247,241,232,.74) 34%, var(--cream) 100%);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: .045;
+  background-image:
+    linear-gradient(90deg, rgba(36,27,20,.18) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(36,27,20,.12) 1px, transparent 1px);
+  background-size: 34px 34px, 34px 34px;
+  mix-blend-mode: multiply;
+}
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input, textarea { font-family: inherit; border: none; outline: none; background: transparent; color: inherit; }
+::selection { background: var(--terra); color: var(--cream); }
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1001;
+  transform: translateY(-140%);
+  background: var(--espresso-2);
+  color: var(--cream);
+  padding: 10px 14px;
+  border-radius: var(--r-s);
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+:is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────
+   COFFEE MEDIA BACKGROUNDS
+   ───────────────────────────────────────── */
+.bg-c { background-size: cover; background-position: center; }
+.bg-c1::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, #6b4326 0%, #3d2817 35%, #1a0e05 70%),
+              radial-gradient(circle at 50% 40%, rgba(212,165,116,.5) 0%, transparent 30%);
+}
+.bg-c2::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(circle at 50% 50%, #f5d7a8 0%, #d4a574 30%, #8b5a33 65%, #4a2c18 100%);
+}
+.bg-c3::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(circle at 50% 50%, #ffb070 0%, #f08540 30%, #c8553d 60%, #8b3a26 100%);
+}
+.bg-c4::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, #fdf2dc 0%, #ecd5a8 40%, #c89c64 80%, #8b5a33 100%);
+}
+.bg-c5::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,200,120,.7) 0%, transparent 18%),
+    radial-gradient(circle at 70% 30%, rgba(255,200,120,.6) 0%, transparent 15%),
+    linear-gradient(180deg, #4a2c18 0%, #1a0e05 100%);
+}
+.bg-c6::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, #2a1a0e 0%, #4a2c18 100%);
+}
+.bg-c7::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 30px 50px at 25% 30%, #7a8a5a 30%, transparent 55%),
+    radial-gradient(ellipse 35px 55px at 70% 55%, #5c6b47 35%, transparent 60%),
+    linear-gradient(135deg, #3f4a2f 0%, #2a3520 100%);
+}
+.bg-c8::before {
+  content:''; position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(35deg, rgba(80,40,15,.3) 0px, rgba(80,40,15,.3) 3px, transparent 3px, transparent 14px),
+    radial-gradient(ellipse 80% 60% at 50% 60%, #ecbe7e 0%, #c89559 50%, #6b4326 100%);
+}
+.bg-c9::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, #c2d088 0%, #8aa055 35%, #5a7038 70%, #2e3e1a 100%);
+}
+.bg-c10::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, #3d2817 0%, #121c18 100%);
+}
+.bg-c11::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, #2f4339 0%, #151f1b 100%);
+}
+[class*="bg-c"] { position: relative; overflow: hidden; isolation: isolate; }
+[class*="bg-c"] > * { position: relative; z-index: 1; }
+.bg-c1::before,
+.bg-c2::before,
+.bg-c3::before,
+.bg-c4::before,
+.bg-c5::before,
+.bg-c6::before,
+.bg-c7::before,
+.bg-c8::before,
+.bg-c9::before,
+.bg-c10::before,
+.bg-c11::before {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(.88) contrast(1.06);
+}
+.bg-c1::before { background-image: linear-gradient(180deg, rgba(18,28,24,.06), rgba(18,28,24,.42)), var(--photo-storefront); }
+.bg-c2::before { background-image: linear-gradient(180deg, rgba(247,241,232,.04), rgba(53,37,27,.24)), var(--photo-latte-art); }
+.bg-c3::before { background-image: linear-gradient(180deg, rgba(247,241,232,.02), rgba(53,37,27,.32)), var(--photo-espresso); }
+.bg-c4::before { background-image: linear-gradient(180deg, rgba(247,241,232,.03), rgba(53,37,27,.3)), var(--photo-cold-coffee); }
+.bg-c5::before { background-image: linear-gradient(180deg, rgba(18,28,24,.08), rgba(18,28,24,.5)), var(--photo-hero-interior); }
+.bg-c6::before { background-image: linear-gradient(180deg, rgba(18,28,24,.04), rgba(18,28,24,.42)), var(--photo-filter-v60); }
+.bg-c7::before { background-image: linear-gradient(180deg, rgba(18,28,24,.03), rgba(18,28,24,.34)), var(--photo-cafe-tables); }
+.bg-c8::before { background-image: linear-gradient(180deg, rgba(247,241,232,.04), rgba(53,37,27,.28)), var(--photo-croissant); }
+.bg-c9::before { background-image: linear-gradient(180deg, rgba(247,241,232,.02), rgba(18,28,24,.3)), var(--photo-matcha); }
+.bg-c10::before { background-image: linear-gradient(180deg, rgba(18,28,24,.08), rgba(18,28,24,.5)), var(--photo-pickup-counter); }
+.bg-c11::before { background-image: linear-gradient(180deg, rgba(18,28,24,.06), rgba(18,28,24,.42)), var(--photo-beans-roastery); }
+
+/* ─────────────────────────────────────────
+   LAYOUT TOGGLE
+   ───────────────────────────────────────── */
+.view { display: none; }
+.view.is-active { display: block; }
+.view--app.is-active {
+  display: flex;
+  min-height: 100dvh;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 24px 100px;
+  background: linear-gradient(140deg, #dce7de 0%, #f4ecdf 48%, #d7e1df 100%);
+}
+
+/* ─────────────────────────────────────────
+   MODE SWITCH (fixed pill)
+   ───────────────────────────────────────── */
+.mode-switch {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--espresso-2);
+  border: 1px solid rgba(245,239,230,.12);
+  border-radius: 100px;
+  box-shadow: var(--sh-deep);
+}
+.mode-btn {
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245,239,230,.55);
+  border-radius: 100px;
+  transition: all .22s ease;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.mode-btn:hover { color: var(--cream); }
+.mode-btn.is-active { background: var(--cream); color: var(--espresso); }
+.mode-hint {
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(245,239,230,.35);
+  letter-spacing: .05em;
+}
+@media (max-width: 600px) { .mode-hint { display: none; } }
+
+/* ─────────────────────────────────────────
+   BUTTONS
+   ───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1), background .25s ease, color .25s ease, border-color .25s ease;
+  letter-spacing: .01em;
+}
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn--dark { background: var(--espresso-2); color: var(--cream); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.btn--dark:hover { background: var(--espresso); transform: translateY(-1px); box-shadow: 0 12px 26px rgba(18,28,24,.2); }
+.btn--outline { border-color: var(--line-2); color: var(--espresso); }
+.btn--outline:hover { border-color: var(--leaf); background: rgba(72,107,85,.08); color: var(--espresso-2); }
+.btn--light { background: var(--cream); color: var(--espresso); }
+.btn--light:hover { background: #fff; }
+.btn--lg { padding: 15px 28px; font-size: 15px; }
+.btn--terra { background: var(--terra); color: var(--cream); }
+.btn--terra:hover { background: var(--terra-2); }
+.btn[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ─────────────────────────────────────────
+   SITE — NAV
+   ───────────────────────────────────────── */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 56px;
+  background: rgba(255,252,247,.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.65);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: -.02em;
+  flex-shrink: 0;
+}
+.logo em { color: var(--terra); font-style: normal; }
+.logo svg { flex-shrink: 0; }
+.logo--small-light { font-size: 20px; color: var(--cream); }
+.site-nav__links {
+  display: flex;
+  gap: 32px;
+  margin-left: 16px;
+}
+.site-nav__links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  position: relative;
+  transition: color .2s;
+}
+.site-nav__links a:hover { color: var(--espresso); }
+.site-nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 1.5px;
+  background: var(--terra);
+  transition: width .22s ease;
+}
+.site-nav__links a:hover::after { width: 100%; }
+.site-nav__right { margin-left: auto; display: flex; gap: 12px; }
+@media (max-width: 860px) {
+  .site-nav { padding: 16px 24px; }
+  .site-nav__links { display: none; }
+  .site-nav__right .btn--outline { display: none; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — HERO
+   ───────────────────────────────────────── */
+.hero {
+  min-height: calc(100dvh - 68px);
+  padding: clamp(40px, 6vw, 84px) 56px 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--cream) 0%, rgba(247,241,232,.76) 38%, rgba(247,241,232,.34) 100%),
+    var(--photo-hero-interior);
+  background-size: cover;
+  background-position: center right;
+  opacity: .16;
+  filter: saturate(.82) contrast(1.02);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 38%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 38%, #000 100%);
+  pointer-events: none;
+}
+.hero__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  gap: 64px;
+  align-items: center;
+  padding: 28px 0 92px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.hero__copy { max-width: 720px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 22px;
+}
+.eyebrow::before {
+  content: '';
+  width: 18px; height: 1px;
+  background: var(--terra);
+  flex-shrink: 0;
+}
+.eyebrow--light { color: var(--gold); }
+.eyebrow--light::before { background: var(--gold); }
+
+.hero__h1 {
+  font-family: var(--display);
+  font-size: clamp(52px, 6.1vw, 90px);
+  line-height: .97;
+  letter-spacing: -.03em;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 28px;
+  max-width: 780px;
+  text-wrap: balance;
+}
+.hero__h1 i { font-style: italic; color: var(--leaf); font-weight: 400; }
+.hero__lead {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+.hero__cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+.hero__proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 680px; }
+.proof {
+  border-top: 1px solid var(--line-2);
+  padding-top: 14px;
+}
+.proof strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--espresso);
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.proof span { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+
+.hero__visual { position: relative; height: min(62vw, 590px); min-height: 460px; }
+.hero__photo {
+  position: absolute;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--sh-card);
+}
+.hero__photo--1 {
+  width: 82%; height: 88%;
+  right: 0; top: 0;
+  background: var(--bg-c5);
+}
+.hero__photo--1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.05) 0%, rgba(18,28,24,.44) 100%),
+    var(--photo-hero-interior);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(.86) contrast(1.08);
+}
+.hero__photo--2 {
+  width: 43%; height: 44%;
+  left: 4%; bottom: 7%;
+  background: var(--bg-c4);
+  border: 4px solid var(--cream);
+  box-shadow: 0 18px 44px rgba(18,28,24,.16);
+}
+.hero__photo--2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(247,241,232,.08) 0%, rgba(53,37,27,.28) 100%),
+    var(--photo-hero-barista);
+  background-size: cover;
+  background-position: center;
+}
+.hero__badge {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  background: rgba(18,28,24,.92);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 12px 15px;
+  box-shadow: 0 18px 36px rgba(18,28,24,.22);
+  border: 2px solid rgba(247,241,232,.86);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 126px;
+  z-index: 5;
+}
+.hero__badge strong {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.hero__badge span { font-size: 11px; color: rgba(245,239,230,.65); }
+
+@media (max-width: 900px) {
+  .hero { padding: 40px 24px 0; }
+  .hero__inner { grid-template-columns: 1fr; gap: 32px; padding-bottom: 56px; }
+  .hero__visual { height: 300px; min-height: 300px; }
+  .hero__photo--1 { width: 78%; height: 100%; right: 0; }
+  .hero__photo--2 { width: 45%; height: 54%; left: 0; bottom: 0; }
+  .hero__badge { right: 2px; bottom: auto; top: 12px; }
+  .hero__h1 { font-size: clamp(38px, 9vw, 56px); }
+  .hero__proof { grid-template-columns: 1fr; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — MARQUEE
+   ───────────────────────────────────────── */
+.marquee {
+  padding: 18px 0;
+  background: var(--espresso);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.5);
+  will-change: transform;
+}
+.marquee__group {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  justify-content: space-around;
+  min-width: 100vw;
+  gap: clamp(30px, 3vw, 42px);
+  padding-right: clamp(30px, 3vw, 42px);
+}
+.marquee__group span { color: var(--terra); }
+.marquee__group b { font-weight: 500; color: rgba(245,239,230,.34); }
+@keyframes marquee {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
+
+/* ─────────────────────────────────────────
+   SITE — SECTION SHELL
+   ───────────────────────────────────────── */
+.section { padding: clamp(96px, 12vw, 164px) 56px; }
+.section--paper { background: var(--paper); }
+.section--flow { padding-bottom: clamp(64px, 7vw, 104px); }
+.section--flow + .section--paper { padding-top: clamp(72px, 8vw, 112px); }
+.section__inner { max-width: 1360px; margin: 0 auto; }
+.section-head {
+  margin-bottom: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: end;
+}
+.section-head--center { grid-template-columns: 1fr; text-align: center; }
+.section-head--tight { margin-bottom: 40px; }
+.section-head h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  color: var(--espresso);
+  text-wrap: balance;
+}
+.section-head p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 420px;
+}
+.section-head--center p { max-width: 540px; margin: 0 auto; }
+@media (max-width: 760px) {
+  .section { padding: 72px 20px; }
+  .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — ATMOSPHERE BENTO
+   ───────────────────────────────────────── */
+.atm-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  grid-template-rows: 380px 260px;
+  grid-auto-flow: dense;
+  gap: 14px;
+}
+/* каждая ячейка */
+.atm-cell {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  cursor: default;
+}
+/* hover lift */
+.atm-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(38,21,9,0);
+  transition: background .35s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+.atm-cell:hover::after { background: rgba(18,28,24,.08); }
+/* overlay gradient снизу для текста */
+.atm-cell__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18,28,24,.72) 0%, rgba(18,28,24,.18) 45%, transparent 70%);
+  z-index: 1;
+  transition: opacity .35s;
+}
+.atm-cell:hover .atm-cell__overlay { opacity: .85; }
+/* фоновый слой */
+.atm-cell__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+.atm-cell:hover .atm-cell__bg { transform: scale(1.04); }
+/* контент */
+.atm-cell__content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 26px 28px;
+  z-index: 3;
+  transform: translateY(6px);
+  transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.atm-cell:hover .atm-cell__content { transform: translateY(0); }
+.atm-cell__tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(220,231,222,.78);
+  margin-bottom: 8px;
+}
+.atm-cell__title {
+  font-family: var(--display);
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.atm-cell__sub {
+  font-size: 13px;
+  color: rgba(245,239,230,.65);
+  margin-top: 5px;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, opacity .3s ease;
+  opacity: 0;
+}
+.atm-cell:hover .atm-cell__sub { max-height: 60px; opacity: 1; }
+
+/* Размещение ячеек */
+.atm-cell--hero   { grid-column: 1; grid-row: 1 / 3; }
+.atm-cell--top2   { grid-column: 2; grid-row: 1; }
+.atm-cell--top3   { grid-column: 3; grid-row: 1; }
+.atm-cell--bot2   { grid-column: 2; grid-row: 2; }
+.atm-cell--bot3   { grid-column: 3; grid-row: 2; }
+
+/* ── фоны ячеек — многослойные CSS-градиенты ── */
+/* 1. Эспрессо в чашке — тёмный насыщенный */
+.atm-bg--espresso::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 42%, #7a4e2e 0%, #4a2c18 30%, #2a1508 65%, #110804 100%),
+    radial-gradient(circle at 48% 40%, rgba(212,140,80,.55) 0%, transparent 28%),
+    radial-gradient(circle at 52% 44%, rgba(255,200,120,.25) 0%, transparent 14%);
+}
+/* 2. Латте-арт — молочные разводы */
+.atm-bg--latte::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 60%, #f7e8d0 0%, #e8c896 25%, #c89460 55%, #8a5830 80%, #4a2c18 100%),
+    radial-gradient(ellipse 50% 50% at 50% 38%, rgba(255,250,245,.9) 0%, rgba(255,245,235,.4) 22%, transparent 45%);
+}
+/* 3. Зерно — тёмные бобы */
+.atm-bg--beans::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 22px 34px at 18% 22%, #6b4326 52%, transparent 55%),
+    radial-gradient(ellipse 26px 38px at 62% 32%, #4a2c18 52%, transparent 55%),
+    radial-gradient(ellipse 20px 32px at 38% 62%, #5c3820 52%, transparent 55%),
+    radial-gradient(ellipse 24px 36px at 78% 70%, #3d2817 52%, transparent 55%),
+    radial-gradient(ellipse 19px 30px at 12% 75%, #6b4326 52%, transparent 55%),
+    radial-gradient(ellipse 23px 35px at 52% 12%, #4a2c18 52%, transparent 55%),
+    radial-gradient(ellipse 25px 37px at 86% 45%, #5c3820 52%, transparent 55%),
+    radial-gradient(ellipse 20px 30px at 28% 88%, #3d2817 52%, transparent 55%),
+    radial-gradient(ellipse 22px 34px at 70% 15%, #6b4326 52%, transparent 55%),
+    radial-gradient(ellipse 18px 28px at 44% 42%, #4a2c18 52%, transparent 55%),
+    linear-gradient(140deg, #1a0e05 0%, #2a1a0e 100%);
+}
+/* 4. Интерьер — тёплые огни */
+.atm-bg--interior::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255,195,100,.75) 0%, transparent 18%),
+    radial-gradient(circle at 68% 28%, rgba(255,195,100,.65) 0%, transparent 14%),
+    radial-gradient(circle at 48% 18%, rgba(255,210,130,.5) 0%, transparent 10%),
+    radial-gradient(ellipse 80% 50% at 50% 85%, rgba(110,60,25,.5) 0%, transparent 55%),
+    linear-gradient(175deg, #3a2010 0%, #2a1608 35%, #1a0e05 100%);
+}
+/* 5. Пуровер — конус фильтра */
+.atm-bg--pour::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #2a1a0e 0%, #3d2817 100%);
+}
+.atm-bg--pour::after {
+  content: '';
+  position: absolute;
+  top: 8%; left: 25%;
+  width: 50%; height: 72%;
+  background: linear-gradient(175deg, rgba(245,235,215,.45) 0%, rgba(190,135,75,.65) 60%, rgba(100,60,25,.85) 100%);
+  clip-path: polygon(18% 0%, 82% 0%, 92% 100%, 8% 100%);
+  z-index: 0;
+}
+/* 5. Выпечка — тёплые тона */
+.atm-bg--pastry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(40deg, rgba(90,50,18,.22) 0px, rgba(90,50,18,.22) 2.5px, transparent 2.5px, transparent 13px),
+    radial-gradient(ellipse 90% 65% at 50% 65%, #f0c87a 0%, #d4a04a 30%, #a06830 60%, #6a3e18 85%, #3a2010 100%);
+}
+
+.atm-bg--espresso::before,
+.atm-bg--latte::before,
+.atm-bg--beans::before,
+.atm-bg--interior::before,
+.atm-bg--pastry::before {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(.86) contrast(1.08);
+}
+.atm-bg--espresso::before {
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.08) 0%, rgba(18,28,24,.76) 100%),
+    var(--photo-pickup-counter);
+}
+.atm-bg--latte::before {
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.05) 0%, rgba(18,28,24,.66) 100%),
+    var(--photo-latte-art);
+}
+.atm-bg--interior::before {
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.05) 0%, rgba(18,28,24,.68) 100%),
+    var(--photo-storefront);
+}
+.atm-bg--beans::before {
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.04) 0%, rgba(18,28,24,.72) 100%),
+    var(--photo-beans-roastery);
+}
+.atm-bg--pastry::before {
+  background-image:
+    linear-gradient(180deg, rgba(18,28,24,.04) 0%, rgba(18,28,24,.68) 100%),
+    var(--photo-croissant);
+}
+
+/* Зернистость поверх всего */
+.atm-cell__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* Floating badge — для hero-ячейки */
+.atm-badge {
+  position: absolute;
+  top: 22px; right: 22px;
+  z-index: 4;
+  background: rgba(245,239,230,.12);
+  border: 1px solid rgba(245,239,230,.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--r-l);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+}
+.atm-badge__num {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.atm-badge__label { font-size: 11px; color: rgba(245,239,230,.6); }
+
+/* Pill-тег для нижних ячеек */
+.atm-pill {
+  position: absolute;
+  top: 18px; left: 18px;
+  z-index: 4;
+  background: rgba(247,241,232,.88);
+  border: 1px solid rgba(255,255,255,.38);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--espresso-2);
+}
+
+/* CTA под гридом */
+.atm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.atm-footer p { font-size: 15px; color: var(--ink-2); max-width: 480px; line-height: 1.6; }
+
+.flow-proof {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.55fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.flow-ticket,
+.flow-steps {
+  border-radius: var(--r-l);
+  border: 1px solid var(--line);
+  background: rgba(255,252,247,.78);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), var(--sh-soft);
+}
+.flow-ticket {
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+.flow-ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.flow-ticket__top span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.flow-ticket__top strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--espresso);
+  letter-spacing: -.02em;
+}
+.flow-ticket__status {
+  justify-self: end;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: var(--leaf-2);
+  color: var(--leaf);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.flow-ticket__items {
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.flow-ticket__items span {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.flow-ticket__items span:last-child { border-bottom: none; padding-bottom: 0; }
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+.flow-step {
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  min-height: 166px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.flow-step:last-child { border-right: none; }
+.flow-step em {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-style: normal;
+}
+.flow-step strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--espresso);
+  margin-bottom: 8px;
+}
+.flow-step span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1000px) {
+  .atm-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 300px 220px 220px;
+  }
+  .atm-cell--hero { grid-column: 1 / 3; grid-row: 1; }
+  .atm-cell--top2 { grid-column: 1; grid-row: 2; }
+  .atm-cell--top3 { grid-column: 2; grid-row: 2; }
+  .atm-cell--bot2 { grid-column: 1; grid-row: 3; }
+  .atm-cell--bot3 { grid-column: 2; grid-row: 3; }
+  .flow-proof { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .atm-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 280px 220px 180px 180px 180px;
+  }
+  .atm-cell--hero { grid-column: 1; grid-row: 1; }
+  .atm-cell--top2 { grid-column: 1; grid-row: 2; }
+  .atm-cell--top3 { grid-column: 1; grid-row: 3; }
+  .atm-cell--bot2 { grid-column: 1; grid-row: 4; }
+  .atm-cell--bot3 { grid-column: 1; grid-row: 5; }
+  .atm-cell__content { padding: 20px; }
+  .atm-badge { top: 16px; right: 16px; min-width: 100px; }
+  .flow-steps { grid-template-columns: 1fr; }
+  .flow-step { border-right: none; border-bottom: 1px solid var(--line); min-height: auto; }
+  .flow-step:last-child { border-bottom: none; }
+}
+
+
+/* ─────────────────────────────────────────
+   SITE — MENU SECTION
+   ───────────────────────────────────────── */
+.menu-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+}
+.menu-tab {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  border-radius: var(--r-s) var(--r-s) 0 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all .2s;
+  cursor: pointer;
+}
+.menu-tab:hover { color: var(--espresso); }
+.menu-tab.is-active { color: var(--espresso); border-bottom-color: var(--terra); }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(56px, 7vw, 112px);
+  row-gap: 0;
+}
+.menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item__name { font-size: 16px; font-weight: 500; color: var(--espresso); margin-bottom: 4px; }
+.menu-item__desc { grid-column: 1; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+.menu-item__price { justify-self: end; margin-left: 8px; font-family: var(--display); font-size: 18px; color: var(--espresso); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+.menu-panel { display: none; }
+.menu-panel.is-active { display: block; }
+@media (max-width: 760px) {
+  .menu-grid { grid-template-columns: 1fr; column-gap: 0; }
+  .menu-item { column-gap: 14px; padding: 14px 0; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — LOCATIONS
+   ───────────────────────────────────────── */
+.locs-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 280px 200px;
+  gap: 16px;
+}
+.loc {
+  border-radius: var(--r-l);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.loc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(38,21,9,.75) 0%, transparent 55%);
+  z-index: 1;
+}
+.loc:hover::after { background: linear-gradient(to top, rgba(38,21,9,.85) 0%, transparent 50%); }
+.loc--featured { grid-row: 1 / 3; }
+.loc-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 22px 24px;
+  z-index: 2;
+  transition: padding .3s ease;
+}
+.loc:hover .loc-content { padding-bottom: 28px; }
+.loc-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,165,116,.18);
+  border: 1px solid rgba(212,165,116,.3);
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+.loc-name { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--cream); letter-spacing: -.02em; line-height: 1.2; }
+.loc-addr { font-size: 12px; color: rgba(245,239,230,.65); margin-top: 4px; }
+.loc-hours { font-family: var(--mono); font-size: 11px; color: rgba(245,239,230,.5); margin-top: 6px; }
+@media (max-width: 900px) {
+  .locs-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px 180px; }
+  .loc--featured { grid-row: 1; grid-column: 1 / 3; }
+}
+@media (max-width: 600px) {
+  .locs-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 180px); }
+  .loc--featured { grid-row: auto; grid-column: 1; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — LOYALTY (dark strip)
+   ───────────────────────────────────────── */
+.loyalty {
+  margin: 0 56px 80px;
+  background:
+    linear-gradient(135deg, rgba(18,28,24,.96) 0%, rgba(39,65,71,.94) 58%, rgba(72,107,85,.9) 100%);
+  border-radius: var(--r-xl);
+  padding: 72px 64px;
+  display: grid;
+  grid-template-columns: minmax(420px, 1.12fr) minmax(340px, .88fr);
+  gap: clamp(56px, 7vw, 104px);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.loyalty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: .28;
+  pointer-events: none;
+}
+.loyalty h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+.loyalty p { font-size: 16px; line-height: 1.65; color: rgba(245,239,230,.65); margin-bottom: 28px; max-width: 420px; }
+.loyalty-points { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.loyalty-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(245,239,230,.8);
+}
+.loyalty-points li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+/* Loyalty card visual */
+.loyalty > div:first-child {
+  order: 2;
+  justify-self: start;
+}
+.loy-card-wrap {
+  order: 1;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+.loy-card {
+  background: linear-gradient(135deg, rgba(245,239,230,.08) 0%, rgba(245,239,230,.04) 100%);
+  border: 1px solid rgba(245,239,230,.14);
+  border-radius: var(--r-xl);
+  padding: clamp(32px, 3vw, 42px) clamp(32px, 3.4vw, 46px) clamp(28px, 2.6vw, 36px);
+  width: 100%;
+  max-width: 500px;
+  min-height: 300px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 28px 70px rgba(0,0,0,.34);
+  backdrop-filter: blur(8px);
+}
+.loy-card__row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.loy-card__chip {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,165,116,.14);
+  border: 1px solid rgba(212,165,116,.28);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.loy-card__name {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.4vw, 38px); font-weight: 500;
+  color: var(--cream);
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+.loy-card__progress {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(245,239,230,.5);
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.loy-card__progress strong { color: var(--cream); }
+.loy-bar { height: 5px; background: rgba(245,239,230,.12); border-radius: 2px; overflow: hidden; margin-bottom: 24px; }
+.loy-bar-fill { height: 100%; background: var(--terra); border-radius: 2px; }
+.loy-bar-fill--70 { width: 70%; }
+.loy-stamps {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.loy-stamp {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  border: 1.5px solid rgba(245,239,230,.18);
+  transition: all .2s;
+}
+.loy-stamp--filled { background: var(--terra); border-color: var(--terra); }
+.loy-stamp--gift {
+  background: var(--gold);
+  border-color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+}
+.loy-card__foot { display: flex; justify-content: space-between; font-size: 12px; color: rgba(245,239,230,.4); font-family: var(--mono); }
+
+@media (max-width: 900px) {
+  .loyalty { margin: 0 20px 56px; padding: 44px 32px; grid-template-columns: 1fr; gap: 36px; }
+  .loyalty > div:first-child { order: 2; }
+  .loy-card-wrap { order: 1; justify-content: center; }
+  .loy-card { max-width: 480px; min-height: 0; }
+}
+
+/* ─────────────────────────────────────────
+   SITE — FOOTER
+   ───────────────────────────────────────── */
+.footer {
+  padding: 64px 56px 32px;
+  border-top: 1px solid var(--line);
+}
+.footer__grid {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.footer__brand p { font-size: 14px; color: var(--ink-3); margin-top: 12px; max-width: 260px; line-height: 1.6; }
+.footer__col h4 { font-size: 13px; font-weight: 600; color: var(--espresso); margin-bottom: 16px; text-transform: uppercase; letter-spacing: .07em; font-family: var(--mono); }
+.footer__col a {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+  transition: color .2s;
+}
+.footer__col a:hover { color: var(--espresso); }
+.footer__sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-3);
+  max-width: 1360px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .footer { padding: 48px 20px 24px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer__sub { flex-direction: column; align-items: flex-start; }
+}
+
+/* ─────────────────────────────────────────
+   APP STAGE
+   ───────────────────────────────────────── */
+.app-stage { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 420px; }
+.app-nav-hint {
+  background: rgba(38,21,9,.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245,239,230,.1);
+  border-radius: var(--r-l);
+  padding: 14px 20px;
+  text-align: center;
+  width: 100%;
+}
+.app-nav-hint strong { display: block; font-size: 13px; color: var(--cream); font-weight: 600; margin-bottom: 10px; }
+.app-nav-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.app-nav-btn {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245,239,230,.55);
+  border: 1px solid rgba(245,239,230,.12);
+  transition: all .18s;
+  cursor: pointer;
+}
+.app-nav-btn:hover { color: var(--cream); border-color: rgba(245,239,230,.3); }
+.app-nav-btn.is-active { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+
+/* Phone shell */
+.phone {
+  width: 100%;
+  max-width: 375px;
+  height: 720px;
+  background: var(--paper);
+  border-radius: 40px;
+  border: 6px solid var(--espresso-2);
+  box-shadow: var(--sh-deep), inset 0 0 0 1px rgba(255,255,255,.05);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.phone__notch {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 108px; height: 28px;
+  background: var(--espresso-2);
+  border-radius: 0 0 18px 18px;
+  z-index: 10;
+}
+.phone__statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 22px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+  height: 44px;
+}
+.phone__statusbar-icons { display: flex; gap: 6px; align-items: center; color: var(--ink); }
+.phone__screen {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+.app-screen {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  display: none;
+  flex-direction: column;
+  background: var(--paper);
+}
+.app-screen::-webkit-scrollbar { display: none; }
+.app-screen.is-active { display: flex; }
+.phone__tabbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  min-height: 62px;
+  padding: 7px 0 10px;
+  border-top: 1px solid var(--line);
+  background: rgba(250,247,242,.95);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+.phone[data-screen="checkout"] .phone__tabbar,
+.phone[data-screen="status"] .phone__tabbar {
+  display: none;
+}
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 45px;
+  padding: 4px 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-3);
+  transition: color .18s;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.tab-btn.is-active { color: var(--terra); }
+.tab-btn > svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+.tab-btn span:not(.tab-badge) {
+  display: block;
+  min-height: 11px;
+  line-height: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Cart tab */
+.tab-btn--cart {
+  position: relative;
+}
+.tab-btn--cart .tab-cart-ico {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+.tab-cart-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.tab-badge {
+  position: absolute;
+  top: -7px; right: -8px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--terra);
+  color: var(--cream);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--paper);
+}
+
+/* ─────────────────────────────────────────
+   APP — COMMON COMPONENTS
+   ───────────────────────────────────────── */
+.app-head {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 10px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.app-head--page { padding-top: 14px; }
+.app-head__back, .app-head__action {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .18s;
+}
+.app-head__back:hover, .app-head__action:hover { background: var(--cream-2); }
+.app-head__title { flex: 1; font-size: 16px; font-weight: 600; color: var(--espresso); text-align: center; }
+.app-head__right { width: 32px; }
+
+.app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform .18s cubic-bezier(.16,1,.3,1), background .18s, border-color .18s, color .18s, opacity .18s;
+  letter-spacing: .01em;
+}
+.app-btn--primary { background: var(--espresso); color: var(--cream); }
+.app-btn--primary:hover { background: var(--espresso-2); }
+.app-btn--primary:active { background: var(--espresso-2); transform: scale(.98); }
+.app-btn--terra { background: var(--terra); color: var(--cream); }
+.app-btn--terra:hover { background: var(--terra-2); }
+.app-btn--terra:active { background: var(--terra-2); transform: scale(.98); }
+.app-btn--ghost { background: transparent; border: 1px solid var(--line-2); color: var(--espresso); }
+.app-btn--ghost:hover { border-color: var(--leaf); background: rgba(72,107,85,.08); }
+.app-btn--ghost:active { background: var(--cream-2); transform: scale(.98); }
+.app-btn--full { width: 100%; }
+.app-btn--grow { flex: 1; }
+.app-flex { flex: 1; }
+.app-btn[disabled] {
+  opacity: .62;
+  cursor: wait;
+}
+.app-btn.is-loading {
+  color: transparent;
+  position: relative;
+}
+.app-btn.is-loading::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(247,241,232,.45);
+  border-top-color: var(--cream);
+  animation: spin .8s linear infinite;
+}
+.inline-error {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -4px 2px 12px;
+  color: var(--terra-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.inline-error.is-visible { display: flex; }
+.inline-error.is-success { color: var(--leaf); }
+.empty-state,
+.loading-state {
+  display: none;
+  margin: 4px 16px 18px;
+  padding: 24px 18px;
+  border-radius: var(--r-l);
+  background: var(--cream);
+  border: 1px dashed var(--line-2);
+  text-align: center;
+}
+.empty-state.is-visible,
+.loading-state.is-visible { display: block; }
+.empty-state strong,
+.loading-state strong {
+  display: block;
+  color: var(--espresso);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.empty-state span,
+.loading-state span {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.skeleton-line {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(36,27,20,.08), rgba(36,27,20,.16), rgba(36,27,20,.08));
+  background-size: 220% 100%;
+  animation: shimmer 1.15s ease-in-out infinite;
+}
+.skeleton-line + .skeleton-line { margin-top: 9px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+/* ─────────────────────────────────────────
+   APP — HOME SCREEN
+   ───────────────────────────────────────── */
+.home-head {
+  padding: 4px 16px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.home-head__left {}
+.home-greeting { font-size: 13px; color: var(--ink-3); }
+.home-name { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--espresso); letter-spacing: -.02em; line-height: 1.2; }
+.home-bell {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background .18s;
+}
+.home-bell:hover { background: var(--cream-2); }
+.home-bell::after {
+  content: '';
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  background: var(--terra);
+  border-radius: 50%;
+  border: 1.5px solid var(--paper);
+}
+
+/* Two-path cards on home */
+.home-paths {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.home-paths__label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.home-path {
+  border-radius: var(--r-l);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s;
+  position: relative;
+}
+.home-path:active { transform: scale(.98); }
+/* Order path tile */
+.home-path--order {
+  background: var(--espresso-2);
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-path--order:hover { box-shadow: 0 8px 28px rgba(38,21,9,.28); }
+.hpo-left {}
+.hpo-label {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(245,239,230,.45);
+  margin-bottom: 6px;
+}
+.hpo-title {
+  font-family: var(--display);
+  font-size: 20px; font-weight: 500;
+  color: var(--cream);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hpo-title i { font-style: italic; color: var(--gold); font-weight: 400; }
+.hpo-sub { font-size: 12px; color: rgba(245,239,230,.5); }
+.hpo-arrow {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(245,239,230,.1);
+  border: 1px solid rgba(245,239,230,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cream);
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.home-path--order:hover .hpo-arrow { background: var(--terra); border-color: var(--terra); }
+
+/* Bonus path tile */
+.home-path--bonus {
+  background: var(--cream-2);
+  border: 1px solid var(--line-2);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-path--bonus:hover { box-shadow: 0 6px 20px rgba(42,27,16,.1); }
+.hpb-left { display: flex; align-items: center; gap: 12px; }
+.hpb-ico {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--espresso);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.hpb-title { font-size: 15px; font-weight: 600; color: var(--espresso); line-height: 1.2; margin-bottom: 3px; }
+.hpb-sub { font-size: 12px; color: var(--ink-3); }
+.hpb-arrow {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--espresso);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+
+/* Home — reorder card */
+.reorder {
+  margin: 0 16px 12px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+.reorder:hover { border-color: var(--line-2); box-shadow: var(--sh-soft); }
+.reorder__thumb {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.reorder__thumb::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, #f5d7a8 0%, #d4a574 30%, #8b5a33 65%, #4a2c18 100%);
+}
+.reorder__body { flex: 1; min-width: 0; }
+.reorder__label { font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
+.reorder__name { font-size: 14px; font-weight: 600; color: var(--espresso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reorder__meta { font-size: 12px; color: var(--ink-3); }
+.reorder__cta {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: var(--espresso);
+  color: var(--cream);
+  border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Home mini cards grid */
+.home-section { padding: 0 16px 8px; }
+.home-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.home-section-head h3 { font-size: 15px; font-weight: 600; color: var(--espresso); }
+.home-section-head a,
+.text-action { font-size: 13px; color: var(--terra); font-weight: 600; cursor: pointer; }
+.text-action:hover { color: var(--terra-2); }
+.mini-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.mini-card { cursor: pointer; }
+.mini-card__img {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 8px;
+}
+.mini-card__tag {
+  position: absolute;
+  top: 6px; left: 6px;
+  background: var(--terra);
+  color: var(--cream);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  z-index: 2;
+}
+.mini-card__name { font-size: 12px; font-weight: 600; color: var(--espresso); line-height: 1.3; margin-bottom: 2px; }
+.mini-card__price { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+/* ─────────────────────────────────────────
+   APP — MENU SCREEN
+   ───────────────────────────────────────── */
+.app-search {
+  margin: 0 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+.app-search input { flex: 1; font-size: 14px; color: var(--ink); }
+.app-search input::placeholder { color: var(--ink-3); }
+
+.chips {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 7px 16px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background: var(--cream);
+  cursor: pointer;
+  transition: all .18s;
+  flex-shrink: 0;
+}
+.chip.is-active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.chip:hover:not(.is-active) { border-color: var(--line-2); }
+
+.menu-list { display: flex; flex-direction: column; padding: 0 16px; flex: 1; }
+.m-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background .15s;
+}
+.m-item.is-hidden { display: none; }
+.m-item:last-child { border-bottom: none; }
+.m-item__img {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.m-item__body { flex: 1; min-width: 0; }
+.m-item__name { font-size: 14px; font-weight: 600; color: var(--espresso); margin-bottom: 2px; }
+.m-item__sub { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+.m-item__price { font-family: var(--mono); font-size: 13px; color: var(--espresso); font-weight: 500; }
+.m-item__add {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 400;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+  transition: background .18s, transform .12s;
+}
+.m-item__add:active { transform: scale(.9); background: var(--terra); }
+
+/* ─────────────────────────────────────────
+   APP — DRINK DETAIL
+   ───────────────────────────────────────── */
+.drink-hero {
+  height: 220px;
+  position: relative;
+  flex-shrink: 0;
+}
+.drink-hero__back {
+  position: absolute;
+  top: 14px; left: 14px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(245,239,230,.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: var(--espresso);
+  z-index: 5;
+}
+.drink-hero__fav {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(245,239,230,.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: var(--terra);
+  z-index: 5;
+}
+.drink-hero__tag {
+  position: absolute;
+  bottom: 14px; left: 14px;
+  background: var(--terra);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  z-index: 5;
+}
+.drink-body { padding: 18px 16px; flex: 1; overflow-y: auto; }
+.drink-body__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.drink-body__top h2 { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--espresso); letter-spacing: -.02em; line-height: 1.1; }
+.drink-body__price { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--espresso); white-space: nowrap; letter-spacing: -.02em; }
+.drink-body__desc { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-bottom: 20px; }
+
+.opt-group { margin-bottom: 18px; }
+.opt-group__label { font-size: 12px; font-weight: 600; color: var(--espresso); text-transform: uppercase; letter-spacing: .07em; font-family: var(--mono); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.opt-group__note { font-size: 11px; color: var(--ink-3); text-transform: none; letter-spacing: 0; font-family: var(--sans); font-weight: 400; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt {
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  border: 1.5px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .18s;
+  background: var(--cream);
+}
+.opt.is-active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.opt:hover:not(.is-active) { border-color: var(--line-2); }
+.opt-addon {
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px; font-weight: 500;
+  border: 1.5px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .18s;
+  background: var(--cream);
+  display: flex; align-items: center; gap: 4px;
+}
+.opt-addon em { color: var(--terra); font-style: normal; font-size: 11px; }
+.opt-addon.is-active { background: rgba(200,85,61,.08); color: var(--terra); border-color: rgba(200,85,61,.3); }
+
+.drink-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 2px;
+}
+.qty button {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 16px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: background .18s;
+}
+.qty button:hover { background: var(--terra); }
+.qty span { font-size: 15px; font-weight: 600; color: var(--espresso); min-width: 28px; text-align: center; }
+
+/* ─────────────────────────────────────────
+   APP — CART
+   ───────────────────────────────────────── */
+.cart-list { flex: 1; overflow-y: auto; padding: 0 16px; }
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item__img {
+  width: 56px; height: 56px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.cart-item__body { flex: 1; min-width: 0; }
+.cart-item__name { font-size: 14px; font-weight: 600; color: var(--espresso); margin-bottom: 2px; }
+.cart-item__opts { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
+.cart-item__row { display: flex; align-items: center; justify-content: space-between; }
+.cart-item__price { font-family: var(--mono); font-size: 14px; color: var(--espresso); font-weight: 500; }
+.qty--sm { transform: scale(.85); transform-origin: right; }
+
+.cart-footer { padding: 14px 16px 16px; flex-shrink: 0; border-top: 1px solid var(--line); }
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  color: var(--ink-3);
+}
+.promo input { flex: 1; font-size: 13px; color: var(--ink); }
+.promo input::placeholder { color: var(--ink-3); }
+.promo-apply { font-size: 12px; font-weight: 600; color: var(--terra); cursor: pointer; white-space: nowrap; }
+.totals { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.totals__row { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); }
+.totals__row--final { font-weight: 700; color: var(--espresso); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.totals__row--final span, .totals__row--final strong { font-size: 16px; }
+.totals__neg { color: var(--leaf); }
+
+/* ─────────────────────────────────────────
+   APP — CHECKOUT
+   ───────────────────────────────────────── */
+.checkout-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: none;
+}
+.checkout-body::-webkit-scrollbar { display: none; }
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg-btn {
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all .18s;
+  text-align: center;
+}
+.seg-btn.is-active { background: var(--espresso); color: var(--cream); }
+.ch-block {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.ch-block__head { padding: 10px 14px 7px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; font-family: var(--mono); color: var(--ink-3); }
+.ch-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 14px 13px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.ch-pick > div { min-width: 0; }
+.ch-pick strong { display: block; font-size: 14px; color: var(--espresso); font-weight: 600; }
+.ch-pick span { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.time-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.time-pill {
+  min-width: 0;
+  min-height: 38px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+  background: var(--paper);
+  transition: all .18s;
+  white-space: nowrap;
+  text-align: center;
+}
+.time-pill.is-active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.pay-row {
+  display: grid;
+  grid-template-columns: 1.15fr .75fr 1fr;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.pay-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 38px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+  background: var(--paper);
+  transition: background .18s, color .18s, border-color .18s, box-shadow .18s;
+  white-space: nowrap;
+}
+.pay-pill svg { flex: 0 0 auto; }
+.pay-pill.is-active {
+  background: var(--espresso);
+  color: var(--cream);
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 3px rgba(72,107,85,.16);
+}
+.ch-textarea {
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 14px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  resize: none;
+  display: block;
+  border: 0;
+  background: transparent;
+}
+.ch-textarea::placeholder { color: var(--ink-3); }
+.checkout-foot {
+  position: relative;
+  z-index: 2;
+  padding: 11px 12px 14px;
+  border-top: 1px solid var(--line);
+  background: rgba(250,247,242,.98);
+  box-shadow: 0 -12px 28px rgba(42,27,16,.08);
+  flex-shrink: 0;
+}
+.checkout-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+.checkout-total span { font-size: 13px; color: var(--ink-3); }
+.checkout-total strong { font-family: var(--display); font-size: 22px; color: var(--espresso); font-weight: 500; letter-spacing: -.02em; }
+
+/* ─────────────────────────────────────────
+   APP — STATUS
+   ───────────────────────────────────────── */
+.status-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px 20px;
+  background: var(--espresso-2);
+  flex-shrink: 0;
+}
+.status-ring { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.status-icon-wrap {
+  position: absolute;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,239,230,.85);
+}
+.status-hero h2 { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--cream); letter-spacing: -.02em; margin-bottom: 4px; }
+.status-hero p { font-size: 12px; color: rgba(245,239,230,.55); }
+.status-body { flex: 1; overflow-y: auto; padding: 16px; }
+.track { display: flex; flex-direction: column; gap: 0; margin-bottom: 16px; }
+.track-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  position: relative;
+}
+.track-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 9px; top: 28px;
+  width: 2px; bottom: 0;
+  background: var(--line);
+}
+.track-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line-2);
+  background: var(--paper);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.track-step--done .track-dot { background: var(--leaf); border-color: var(--leaf); }
+.track-step--active .track-dot { background: var(--terra); border-color: var(--terra); animation: step-ring 1.4s infinite; }
+.track-step--done::before { background: var(--leaf) !important; }
+.track-content strong { display: block; font-size: 14px; font-weight: 600; color: var(--espresso); }
+.track-content em { font-size: 12px; color: var(--ink-3); font-style: normal; }
+
+.status-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.status-card__head { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+.status-card__head a { color: var(--terra); font-weight: 500; }
+.status-card__items { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.status-card__item { font-size: 13px; color: var(--ink); }
+.status-card__total { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--espresso); padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* ─────────────────────────────────────────
+   APP — BONUS SCREEN
+   ───────────────────────────────────────── */
+.bonus-card {
+  margin: 0 16px 14px;
+  background: var(--espresso-2);
+  border-radius: var(--r-l);
+  padding: 18px 20px 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(38,21,9,.22);
+  flex-shrink: 0;
+}
+.bonus-card::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,165,116,.14) 0%, transparent 70%);
+}
+.bonus-card__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.bonus-card__logo { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--cream); letter-spacing: -.02em; }
+.bonus-card__logo em { color: var(--terra); font-style: normal; }
+.bonus-card__type {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,165,116,.15);
+  border: 1px solid rgba(212,165,116,.28);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+.bonus-qr-area {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.bonus-qr-area svg { width: 100%; max-width: 180px; display: block; }
+.bonus-card__info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.bci-field small {
+  display: block; font-family: var(--mono);
+  font-size: 9px; letter-spacing: .09em; text-transform: uppercase;
+  color: rgba(245,239,230,.4); margin-bottom: 3px;
+}
+.bci-field strong { font-size: 13px; color: var(--cream); font-weight: 600; }
+.bonus-card__footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid rgba(245,239,230,.1);
+}
+.bonus-card__footer-label { font-size: 11px; color: rgba(245,239,230,.45); }
+.bonus-card__footer-num { font-family: var(--display); font-size: 26px; color: var(--gold); font-weight: 500; letter-spacing: -.02em; }
+.bonus-card__footer-num span { font-size: 13px; color: rgba(245,239,230,.45); font-family: var(--sans); font-weight: 400; }
+
+/* Bonus stamps */
+.bonus-stamps { padding: 0 16px 12px; flex-shrink: 0; }
+.bonus-stamps__head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.bonus-stamps__head span { font-size: 13px; font-weight: 600; color: var(--espresso); }
+.bonus-stamps__head em { font-size: 12px; color: var(--ink-3); font-style: normal; }
+.bonus-stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.b-stamp {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-2);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-3);
+  transition: all .2s;
+}
+.b-stamp.filled { background: var(--espresso); border-color: var(--espresso); color: rgba(245,239,230,.8); }
+.b-stamp.gift { background: var(--terra); border-color: var(--terra); color: var(--cream); }
+
+/* Bonus history */
+.bonus-hist { padding: 0 16px; flex: 1; overflow-y: auto; }
+.bonus-hist__title { font-size: 14px; font-weight: 600; color: var(--espresso); margin-bottom: 10px; }
+.hist-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hist-item:last-child { border-bottom: none; }
+.hist-ico {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  background: var(--cream-2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--ink-3);
+}
+.hist-body { flex: 1; min-width: 0; }
+.hist-body strong { display: block; font-size: 13px; font-weight: 600; color: var(--espresso); }
+.hist-body span { font-size: 11px; color: var(--ink-3); }
+.hist-pts { font-family: var(--mono); font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.hist-pts.plus { color: var(--leaf); }
+.hist-pts.minus { color: var(--terra); }
+
+/* ─────────────────────────────────────────
+   APP — PROFILE
+   ───────────────────────────────────────── */
+.profile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.profile-ava {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 20px; font-weight: 500;
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+.profile-name { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--espresso); letter-spacing: -.02em; margin-bottom: 4px; }
+.profile-sub { font-size: 13px; color: var(--ink-3); }
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 0 16px 14px;
+  flex-shrink: 0;
+}
+.profile-stat {
+  background: var(--cream);
+  padding: 12px 8px;
+  text-align: center;
+}
+.profile-stat strong { display: block; font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--espresso); letter-spacing: -.02em; line-height: 1; margin-bottom: 4px; }
+.profile-stat span { font-size: 11px; color: var(--ink-3); }
+.profile-list { padding: 0 16px; flex: 1; overflow-y: auto; }
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  text-align: left;
+  transition: background .15s;
+}
+.profile-row:last-child { border-bottom: none; }
+.profile-row:active { background: var(--cream-2); }
+.profile-row-ico {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  background: var(--cream-2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--ink-2);
+}
+.profile-row-body { flex: 1; }
+.profile-row-name { font-size: 14px; font-weight: 500; color: var(--espresso); }
+.profile-row-badge {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--terra);
+  background: rgba(200,85,61,.08);
+  padding: 2px 8px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.profile-row-arrow { color: var(--ink-3); flex-shrink: 0; }
+
+/* ─────────────────────────────────────────
+   MOBILE POLISH
+   ───────────────────────────────────────── */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  body::before { opacity: .032; background-size: 28px 28px; }
+
+  .site-nav {
+    min-height: 64px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .logo { font-size: 22px; gap: 8px; }
+  .logo svg { width: 28px; height: 28px; }
+  .site-nav__right { gap: 0; }
+  .site-nav__right .btn--dark {
+    width: auto;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 999px;
+  }
+  .site-nav__right .btn--dark svg { width: 17px; height: 17px; }
+
+  .hero {
+    min-height: auto;
+    padding: 38px 18px 0;
+    align-items: flex-start;
+  }
+  .hero::before {
+    opacity: .22;
+    background-position: center top;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.82) 0%, transparent 58%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.82) 0%, transparent 58%);
+  }
+  .hero__inner {
+    gap: 28px;
+    padding: 24px 0 58px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: .1em;
+    margin-bottom: 18px;
+    max-width: 100%;
+  }
+  .hero__h1 {
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: .98;
+    margin-bottom: 22px;
+    max-width: 100%;
+  }
+  .hero__lead {
+    font-size: 16px;
+    line-height: 1.58;
+    margin-bottom: 26px;
+    max-width: 34rem;
+  }
+  .hero__cta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .hero__cta .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+  .hero__proof {
+    gap: 10px;
+    margin-bottom: 0;
+  }
+  .proof {
+    border-top: 1px solid var(--line);
+    padding-top: 11px;
+  }
+  .hero__visual {
+    height: 360px;
+    min-height: 360px;
+    margin-top: 4px;
+  }
+  .hero__photo { border-radius: 22px; }
+  .hero__photo--1 {
+    width: 90%;
+    height: 88%;
+    right: 0;
+  }
+  .hero__photo--2 {
+    width: 56%;
+    height: 40%;
+    left: 0;
+    bottom: 7%;
+    border-width: 3px;
+  }
+  .hero__badge {
+    right: 8px;
+    top: auto;
+    bottom: 14px;
+    min-width: 118px;
+    padding: 12px 14px;
+    border-width: 2px;
+  }
+
+  .marquee { padding: 14px 0; }
+  .marquee__track { font-size: 11px; }
+  .marquee__group { gap: 24px; padding-right: 24px; }
+
+  .section {
+    padding: 72px 18px;
+  }
+  .section--flow { padding-bottom: 58px; }
+  .section--flow + .section--paper { padding-top: 64px; }
+  .section-head,
+  .section-head--center {
+    text-align: left;
+  }
+  .section-head h2 {
+    font-size: clamp(34px, 10vw, 46px);
+    line-height: 1.03;
+  }
+  .section-head p {
+    font-size: 15px;
+    max-width: none;
+  }
+
+  .atm-grid {
+    gap: 12px;
+  }
+  .atm-cell {
+    border-radius: 22px;
+  }
+  .atm-cell__title {
+    font-size: 24px;
+  }
+  .atm-cell__sub {
+    max-height: none;
+    opacity: 1;
+  }
+
+  .flow-proof {
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .flow-ticket {
+    padding: 18px;
+  }
+  .flow-ticket__top {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .flow-ticket__status {
+    justify-self: start;
+  }
+  .flow-ticket__top strong {
+    font-size: 23px;
+  }
+  .flow-ticket__items span {
+    align-items: baseline;
+  }
+  .flow-steps {
+    border-radius: 22px;
+  }
+  .flow-step {
+    padding: 18px;
+  }
+  .atm-footer {
+    margin-top: 14px;
+    align-items: stretch;
+  }
+  .atm-footer p {
+    max-width: none;
+  }
+  .atm-footer .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .menu-tabs {
+    margin: 0 -18px 28px;
+    padding: 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .menu-tabs::-webkit-scrollbar { display: none; }
+  .menu-tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+  }
+  .menu-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .menu-item__desc {
+    padding-right: 8px;
+  }
+
+  .locs-grid {
+    gap: 12px;
+  }
+  .loc {
+    border-radius: 20px;
+  }
+  .loc-content {
+    padding: 18px;
+  }
+
+  .loyalty {
+    margin: 0 18px 56px;
+    padding: 34px 22px;
+    border-radius: 24px;
+    gap: 28px;
+  }
+  .loyalty h2 {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+  .loy-card {
+    padding: 22px;
+    border-radius: 22px;
+  }
+  .loy-stamps {
+    gap: 4px;
+  }
+
+  .footer {
+    padding: 46px 18px 28px;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-bottom: 34px;
+  }
+
+  .view--app.is-active {
+    padding: 24px 10px 96px;
+  }
+  .app-stage {
+    max-width: min(100%, 390px);
+    gap: 14px;
+  }
+  .app-nav-hint {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .app-nav-hint strong {
+    font-size: 12px;
+  }
+  .app-nav-btns {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .app-nav-btns::-webkit-scrollbar { display: none; }
+  .app-nav-btn {
+    flex: 0 0 auto;
+  }
+  .phone {
+    max-width: 100%;
+    height: min(720px, calc(100dvh - 128px));
+    min-height: 620px;
+    border-width: 5px;
+    border-radius: 34px;
+  }
+  .phone__notch {
+    width: 96px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 430px) {
+  .mode-switch {
+    bottom: 14px;
+    width: calc(100% - 28px);
+    justify-content: center;
+    border-radius: 24px;
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .mode-hint { display: none; }
+  .hero__visual {
+    height: 320px;
+    min-height: 320px;
+  }
+  .hero__photo--1 {
+    width: 92%;
+  }
+  .hero__photo--2 {
+    width: 58%;
+  }
+  .hero__badge {
+    transform: scale(.92);
+    transform-origin: right bottom;
+  }
+  .mini-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .phone {
+    height: calc(100dvh - 122px);
+    min-height: 560px;
+  }
+  .checkout-body {
+    padding: 8px 10px 10px;
+    gap: 8px;
+  }
+  .checkout-foot {
+    padding: 10px;
+  }
+  .seg-btn {
+    min-height: 40px;
+  }
+  .ch-block {
+    border-radius: 13px;
+  }
+  .ch-block__head {
+    padding: 9px 12px 6px;
+    font-size: 10px;
+  }
+  .ch-pick {
+    padding: 2px 12px 11px;
+  }
+  .time-row,
+  .pay-row {
+    gap: 6px;
+    padding: 0 12px 12px;
+  }
+  .time-pill,
+  .pay-pill {
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .ch-textarea {
+    min-height: 52px;
+    padding: 7px 12px 11px;
+  }
+  .checkout-total strong {
+    font-size: 20px;
+  }
+}
+
+.hero__copy,
+.hero__visual,
+.phone {
+  animation: rise-in .72s cubic-bezier(.16,1,.3,1) both;
+}
+.hero__visual { animation-delay: .08s; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .001ms !important;
+  }
+  .marquee__track { animation: none; }
+}
+
+/* ─────────────────────────────────────────
+   QR CODE SVG (reusable inline)
+   ───────────────────────────────────────── */
+.qr-svg {
+  /* purely decorative QR pattern */
+}
+
+/* ─────────────────────────────────────────
+   SCROLL ANIMATIONS
+   ───────────────────────────────────────── */
+
+/* Base state — hidden before reveal */
+[data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Variant: fade up (default) */
+[data-reveal="up"] {
+  transform: translateY(28px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variant: fade in place — subtle, for small elements */
+[data-reveal="fade"] {
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Variant: scale up — for cards and big blocks */
+[data-reveal="scale"] {
+  transform: translateY(20px) scale(0.97);
+  transform-origin: center bottom;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variant: slide from left */
+[data-reveal="left"] {
+  transform: translateX(-32px);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variant: slide from right */
+[data-reveal="right"] {
+  transform: translateX(32px);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Revealed state — played when .is-visible class added */
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays via data-delay attribute */
+[data-delay="1"] { transition-delay: 0.05s; }
+[data-delay="2"] { transition-delay: 0.10s; }
+[data-delay="3"] { transition-delay: 0.16s; }
+[data-delay="4"] { transition-delay: 0.22s; }
+[data-delay="5"] { transition-delay: 0.28s; }
+[data-delay="6"] { transition-delay: 0.34s; }
+
+/* ── Hero section — always visible on load ── */
+.hero__copy  { opacity: 1; transform: none; }
+.hero__visual { opacity: 1; transform: none; }
+
+/* ── Parallax scroll on hero background ── */
+.hero::before {
+  will-change: transform;
+  transform: translateY(var(--parallax-y, 0px));
+  transition: transform 0.05s linear;
+}
+
+/* ── Counter number pop animation ── */
+@keyframes count-pop {
+  0%   { transform: scale(0.78); opacity: 0; }
+  65%  { transform: scale(1.06); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+.proof strong.counting {
+  animation: count-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Section heading line reveal ── */
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.eyebrow::before {
+  transform-origin: left;
+  animation: none;
+}
+.eyebrow.is-visible::before {
+  animation: line-grow 0.4s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Loyalty card float ── */
+@keyframes loy-float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-8px) rotate(-1deg); }
+}
+.loy-card {
+  animation: loy-float 6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.loy-card.is-floating {
+  animation-play-state: running;
+}
+
+/* ── ATM bento cells hover parallax polish ── */
+.atm-cell__bg {
+  will-change: transform;
+}
+
+/* ── Marquee smooth decelerate on load ── */
+.marquee__track {
+  will-change: transform;
+}
+
+/* ─── horizontal scroll reveal for menu items ─── */
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.menu-item.is-visible {
+  animation: menu-item-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Loc cards scale-in with stagger ── */
+.loc[data-reveal="scale"] {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+/* ── Flow steps stagger ── */
+.flow-step[data-reveal] {
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Loyalty dark strip ── */
+.loyalty[data-reveal="scale"] {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Number counter animation ── */
+.stat-num { display: inline-block; }
+
+/* ── Mini-cards ── */
+.mini-card[data-reveal="up"] {
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#view-site">К содержанию</a>
+
+<!-- MODE SWITCH -->
+<div class="mode-switch" id="modeSwitch">
+  <button class="mode-btn is-active" type="button" data-mode="site">Сайт</button>
+  <button class="mode-btn" type="button" data-mode="app">TG Mini App</button>
+  <span class="mode-hint">Brae Coffee</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SITE
+     ══════════════════════════════════════════ -->
+<div id="view-site" class="view is-active" tabindex="-1">
+
+  <!-- NAV -->
+  <header class="site-nav">
+    <a href="#view-site" class="logo" aria-label="Brae Coffee, начало страницы">
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+        <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M12 17 Q18 7 24 17 Q18 27 12 17Z" fill="currentColor" opacity=".85"/>
+      </svg>
+      <span>Brae<em>.</em></span>
+    </a>
+    <nav class="site-nav__links">
+      <a href="#how">Как работает</a>
+      <a href="#menu">Меню</a>
+      <a href="#locations">Кофейни</a>
+      <a href="#loyalty">Бонусы</a>
+    </nav>
+    <div class="site-nav__right">
+      <a href="#locations" class="btn btn--outline">Найти рядом</a>
+      <button class="btn btn--dark" type="button" data-open-mode="app">Открыть в Telegram</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="eyebrow">спешелти-кофейни · Москва · предзаказ в TG</div>
+        <h1 class="hero__h1">Кофе готов,<br>когда вы <i>заходите</i></h1>
+        <p class="hero__lead">Brae соединяет кофейню и Telegram Mini App: соберите заказ по дороге, оплатите заранее и заберите стакан на стойке без лишних касаний.</p>
+        <div class="hero__cta">
+          <button class="btn btn--dark btn--lg" type="button" data-open-mode="app">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            Открыть в Telegram
+          </button>
+          <a href="#how" class="btn btn--outline btn--lg">Как это работает</a>
+        </div>
+        <div class="hero__proof" aria-label="Ключевые сценарии Brae">
+          <div class="proof"><strong>Предзаказ</strong><span>Меню, модификаторы и оплата уже внутри TG Mini App.</span></div>
+          <div class="proof"><strong>Выдача</strong><span>Статус заказа показывает, когда стакан ждёт на стойке.</span></div>
+          <div class="proof"><strong>Лояльность</strong><span>QR-карта, бонусы и история покупок в одном месте.</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__photo hero__photo--1"></div>
+        <div class="hero__photo hero__photo--2"></div>
+        <div class="hero__badge">
+          <span>Готов</span>
+          <strong>11:49</strong>
+          <span>Brae · Patriarshie</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <div class="marquee__group" aria-hidden="true">
+        <span>Brae Coffee</span><b>&middot;</b> Спешелти <b>&middot;</b> <span>Своя обжарка</span><b>&middot;</b> Самовывоз <b>&middot;</b> <span>Telegram Mini App</span><b>&middot;</b> Бонусы <b>&middot;</b> 5 кофеен <b>&middot;</b>
+        <span>Brae Coffee</span><b>&middot;</b> Эспрессо <b>&middot;</b> <span>Фильтр</span><b>&middot;</b> Матча <b>&middot;</b> <span>Круассаны</span><b>&middot;</b> Заказ без очереди <b>&middot;</b>
+      </div>
+      <div class="marquee__group" aria-hidden="true">
+        <span>Brae Coffee</span><b>&middot;</b> Спешелти <b>&middot;</b> <span>Своя обжарка</span><b>&middot;</b> Самовывоз <b>&middot;</b> <span>Telegram Mini App</span><b>&middot;</b> Бонусы <b>&middot;</b> 5 кофеен <b>&middot;</b>
+        <span>Brae Coffee</span><b>&middot;</b> Эспрессо <b>&middot;</b> <span>Фильтр</span><b>&middot;</b> Матча <b>&middot;</b> <span>Круассаны</span><b>&middot;</b> Заказ без очереди <b>&middot;</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT FLOW -->
+  <section class="section section--flow" id="how">
+    <div class="section__inner">
+
+      <div class="section-head section-head--tight" data-reveal="up">
+        <div>
+          <div class="eyebrow">как это работает</div>
+          <h2>Один маршрут —<br>от желания до стакана</h2>
+        </div>
+        <p>Гость выбирает напиток, точку и время выдачи заранее. В кофейне остаётся только взять стакан и продолжить маршрут.</p>
+      </div>
+
+      <div class="atm-grid">
+
+        <!-- Hero flow tile -->
+        <div class="atm-cell atm-cell--hero" data-reveal="scale" data-delay="1">
+          <div class="atm-cell__bg atm-bg--espresso"></div>
+          <div class="atm-cell__grain"></div>
+          <div class="atm-cell__overlay"></div>
+          <div class="atm-badge">
+            <span class="atm-badge__num">BR-2841</span>
+            <span class="atm-badge__label">готовность · 11:49</span>
+          </div>
+          <div class="atm-cell__content">
+            <div class="atm-cell__tag">Предзаказ</div>
+            <div class="atm-cell__title">Собрали заказ<br>по дороге</div>
+            <div class="atm-cell__sub">Размер, молоко, добавки и оплата уже внутри Telegram. Бариста видит заказ до вашего прихода.</div>
+          </div>
+        </div>
+
+        <!-- Pickup -->
+        <div class="atm-cell atm-cell--top2" data-reveal="up" data-delay="2">
+          <div class="atm-cell__bg atm-bg--latte"></div>
+          <div class="atm-cell__grain"></div>
+          <div class="atm-cell__overlay"></div>
+          <span class="atm-pill">без очереди</span>
+          <div class="atm-cell__content">
+            <div class="atm-cell__tag">Выдача</div>
+            <div class="atm-cell__title">Стакан ждёт<br>на стойке</div>
+            <div class="atm-cell__sub">Статус в приложении показывает, когда заказ уже можно забрать.</div>
+          </div>
+        </div>
+
+        <!-- Cafe context -->
+        <div class="atm-cell atm-cell--top3" data-reveal="up" data-delay="3">
+          <div class="atm-cell__bg atm-bg--interior"></div>
+          <div class="atm-cell__grain"></div>
+          <div class="atm-cell__overlay"></div>
+          <span class="atm-pill">5 точек</span>
+          <div class="atm-cell__content">
+            <div class="atm-cell__tag">Локации</div>
+            <div class="atm-cell__title">Ближайшая<br>кофейня</div>
+            <div class="atm-cell__sub">Адрес, часы, формат точки и расстояние помогают выбрать место без звонков.</div>
+          </div>
+        </div>
+
+        <!-- Roastery -->
+        <div class="atm-cell atm-cell--bot2" data-reveal="up" data-delay="4">
+          <div class="atm-cell__bg atm-bg--beans"></div>
+          <div class="atm-cell__grain"></div>
+          <div class="atm-cell__overlay"></div>
+          <span class="atm-pill">Своя обжарка</span>
+          <div class="atm-cell__content">
+            <div class="atm-cell__tag">Вкус</div>
+            <div class="atm-cell__title">Зерно и<br>продукт</div>
+            <div class="atm-cell__sub">Витрина объясняет, почему Brae стоит выбрать, не превращаясь в длинный манифест.</div>
+          </div>
+        </div>
+
+        <!-- Add-ons -->
+        <div class="atm-cell atm-cell--bot3" data-reveal="up" data-delay="5">
+          <div class="atm-cell__bg atm-bg--pastry"></div>
+          <div class="atm-cell__grain"></div>
+          <div class="atm-cell__overlay"></div>
+          <span class="atm-pill">добавить к заказу</span>
+          <div class="atm-cell__content">
+            <div class="atm-cell__tag">Средний чек</div>
+            <div class="atm-cell__title">Еда рядом<br>с напитком</div>
+            <div class="atm-cell__sub">Выпечка и сезонные позиции появляются там, где пользователь уже готов купить.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flow-proof" aria-label="Пример предзаказа Brae">
+        <div class="flow-ticket" data-reveal="left">
+          <div class="flow-ticket__top">
+            <div>
+              <span>заказ BR-2841</span>
+              <strong>Patriarshie · 11:49</strong>
+            </div>
+            <div class="flow-ticket__status">готовится</div>
+          </div>
+          <div class="flow-ticket__items">
+            <span>Раф облепиха · M <strong>390 ₽</strong></span>
+            <span>Флэт-уайт · овсяное <strong>260 ₽</strong></span>
+            <span>Круассан с маслом <strong>180 ₽</strong></span>
+          </div>
+        </div>
+        <div class="flow-steps" data-reveal="right">
+          <div class="flow-step">
+            <em>01</em>
+            <div><strong>Выбор без кассы</strong><span>Меню открывается в Telegram, а любимый напиток можно повторить одним касанием.</span></div>
+          </div>
+          <div class="flow-step">
+            <em>02</em>
+            <div><strong>Время выдачи</strong><span>Mini App показывает ближайшую кофейню и понятный слот: сейчас, через 7 минут или ко времени.</span></div>
+          </div>
+          <div class="flow-step">
+            <em>03</em>
+            <div><strong>Бонусы сразу</strong><span>QR-карта, штампы и списание баллов живут рядом с заказом, без отдельной анкеты.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="atm-footer">
+        <p>Короткий путь для утреннего кофе: выбрать, оплатить, забрать. Всё остальное интерфейс берёт на себя.</p>
+        <button class="btn btn--dark" type="button" data-open-mode="app">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Посмотреть Mini App
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section section--paper" id="menu">
+    <div class="section__inner">
+      <div class="section-head section-head--center" data-reveal="up">
+        <div class="eyebrow">меню</div>
+        <h2>Меню на каждый маршрут</h2>
+        <p>Эспрессо, фильтр и сезонные напитки для утреннего темпа, встреч и короткой остановки по дороге.</p>
+      </div>
+
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab is-active" data-panel="coffee">Кофе</button>
+        <button class="menu-tab" data-panel="alt">Альтернатива</button>
+        <button class="menu-tab" data-panel="other">Не кофе</button>
+        <button class="menu-tab" data-panel="food">Еда</button>
+      </div>
+
+      <div class="menu-panel is-active" id="panel-coffee">
+        <div class="menu-grid">
+          <div class="menu-item"><div><div class="menu-item__name">Эспрессо</div><div class="menu-item__desc">Шот 30 мл · смесь Эфиопия + Бразилия</div></div><span class="menu-item__price">150&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Американо</div><div class="menu-item__desc">200 мл · двойной шот</div></div><span class="menu-item__price">190&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Капучино</div><div class="menu-item__desc">200 мл · молоко на выбор</div></div><span class="menu-item__price">230&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Флэт-уайт</div><div class="menu-item__desc">180 мл · двойной шот</div></div><span class="menu-item__price">260&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Раф «Облепиха»</div><div class="menu-item__desc">сезонный · тимьян · сливки</div></div><span class="menu-item__price">390&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Раф классический</div><div class="menu-item__desc">300 мл · ваниль</div></div><span class="menu-item__price">340&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Латте</div><div class="menu-item__desc">300 мл · молоко на выбор</div></div><span class="menu-item__price">250&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Бамбл с грейпфрутом</div><div class="menu-item__desc">500 мл · холодный · со льдом</div></div><span class="menu-item__price">340&nbsp;₽</span></div>
+        </div>
+      </div>
+      <div class="menu-panel" id="panel-alt">
+        <div class="menu-grid">
+          <div class="menu-item"><div><div class="menu-item__name">V60 Эфиопия</div><div class="menu-item__desc">250 мл · черника, цитрус</div></div><span class="menu-item__price">320&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Chemex Кения AA</div><div class="menu-item__desc">400 мл · 2 пролива</div></div><span class="menu-item__price">380&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Аэропресс</div><div class="menu-item__desc">200 мл · плотный, без горечи</div></div><span class="menu-item__price">290&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Колд-брю</div><div class="menu-item__desc">300 мл · настаивается 18 часов</div></div><span class="menu-item__price">350&nbsp;₽</span></div>
+        </div>
+      </div>
+      <div class="menu-panel" id="panel-other">
+        <div class="menu-grid">
+          <div class="menu-item"><div><div class="menu-item__name">Матча латте</div><div class="menu-item__desc">300 мл · церемониальная, Удзи</div></div><span class="menu-item__price">340&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Какао</div><div class="menu-item__desc">Бельгийский 70%, щепотка соли</div></div><span class="menu-item__price">320&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Чай сенча</div><div class="menu-item__desc">Чайник 500 мл · 2 пролива</div></div><span class="menu-item__price">220&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Лимонад «Облепиха»</div><div class="menu-item__desc">500 мл · без сахарного сиропа</div></div><span class="menu-item__price">290&nbsp;₽</span></div>
+        </div>
+      </div>
+      <div class="menu-panel" id="panel-food">
+        <div class="menu-grid">
+          <div class="menu-item"><div><div class="menu-item__name">Круассан с маслом</div><div class="menu-item__desc">Печём в 06:00. После 19:00 −40%</div></div><span class="menu-item__price">180&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Сэндвич с ростбифом</div><div class="menu-item__desc">Чиабатта, руккола, горчица</div></div><span class="menu-item__price">420&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Сырники со сметаной</div><div class="menu-item__desc">5 штук, ягодное варенье</div></div><span class="menu-item__price">390&nbsp;₽</span></div>
+          <div class="menu-item"><div><div class="menu-item__name">Боул с киноа</div><div class="menu-item__desc">Тыква, авокадо, тахини</div></div><span class="menu-item__price">490&nbsp;₽</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="section" id="locations">
+    <div class="section__inner">
+      <div class="section-head" data-reveal="up">
+        <div>
+          <div class="eyebrow">наши кофейни</div>
+          <h2>Пять точек<br>в городе</h2>
+        </div>
+        <p>Выберите точку по маршруту: флагман с террасой, быстрый формат навынос или спокойный зал для встреч.</p>
+      </div>
+      <div class="locs-grid">
+        <div class="loc loc--featured bg-c10" data-reveal="scale" data-delay="1">
+          <div class="loc-content">
+            <span class="loc-badge">флагман</span>
+            <div class="loc-name">Brae · Patriarshie</div>
+            <div class="loc-addr">Б. Патриарший переулок, 8</div>
+            <div class="loc-hours">08:00 – 23:00 · терраса · Wi-Fi</div>
+          </div>
+        </div>
+        <div class="loc bg-c1" data-reveal="up" data-delay="2">
+          <div class="loc-content">
+            <div class="loc-name">Khamovniki</div>
+            <div class="loc-addr">Льва Толстого, 23</div>
+            <div class="loc-hours">08:00 – 22:00 · 2 этажа</div>
+          </div>
+        </div>
+        <div class="loc bg-c6" data-reveal="up" data-delay="3">
+          <div class="loc-content">
+            <div class="loc-name">Kitay-Gorod</div>
+            <div class="loc-addr">Маросейка, 11</div>
+            <div class="loc-hours">07:30 – 22:00 · навынос</div>
+          </div>
+        </div>
+        <div class="loc bg-c11" data-reveal="up" data-delay="4">
+          <div class="loc-content">
+            <div class="loc-name">Tverskaya</div>
+            <div class="loc-addr">Тверская, 27</div>
+            <div class="loc-hours">09:00 – 23:00 · обжарка</div>
+          </div>
+        </div>
+        <div class="loc bg-c9" data-reveal="up" data-delay="5">
+          <div class="loc-content">
+            <div class="loc-name">Gorky Park</div>
+            <div class="loc-addr">Крымский вал, 9</div>
+            <div class="loc-hours">10:00 – 22:00 · веранда</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOYALTY STRIP -->
+  <section id="loyalty">
+    <div class="loyalty" data-reveal="scale">
+      <div>
+        <div class="eyebrow eyebrow--light">бонусная программа</div>
+        <h2>10-й кофе — наш.<br>Каждый раз.</h2>
+        <p>Регистрируетесь в приложении за 30 секунд. Копите чашки, получаете персональные предложения.</p>
+        <ul class="loyalty-points">
+          <li>−15% на первый заказ</li>
+          <li>Бесплатный сироп ко дню рождения</li>
+          <li>Закрытые дегустации новой обжарки</li>
+        </ul>
+        <button class="btn btn--light btn--lg" type="button" data-open-mode="app">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          Открыть в Telegram
+        </button>
+      </div>
+      <div class="loy-card-wrap" data-reveal="right">
+        <div class="loy-card">
+          <div class="loy-card__row">
+            <span class="logo logo--small-light">Brae<em>.</em></span>
+            <span class="loy-card__chip">Premium</span>
+          </div>
+          <div class="loy-card__name">Александр П.</div>
+          <div class="loy-card__progress"><span>До бесплатного кофе</span><strong>осталось 3 чашки</strong></div>
+          <div class="loy-bar"><div class="loy-bar-fill loy-bar-fill--70"></div></div>
+          <div class="loy-stamps">
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp loy-stamp--filled"></div>
+            <div class="loy-stamp"></div>
+            <div class="loy-stamp"></div>
+            <div class="loy-stamp loy-stamp--gift">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--espresso-2)"><path d="M20 12v8H4v-8M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+          </div>
+          <div class="loy-card__foot">
+            <span>Brae Member</span>
+            <span>с марта 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#view-site" class="logo" aria-label="Brae Coffee, начало страницы">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none"><circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.4"/><path d="M12 17 Q18 7 24 17 Q18 27 12 17Z" fill="currentColor" opacity=".85"/></svg>
+          <span>Brae<em>.</em></span>
+        </a>
+        <p>Спешелти-кофейня и собственная обжарка с 2019 года. Москва.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Связаться</h4>
+        <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+        <a href="mailto:hi@brae.coffee">hi@brae.coffee</a>
+        <a href="https://t.me/braecoffee">@braecoffee · TG</a>
+      </div>
+      <div class="footer__col">
+        <h4>Меню</h4>
+        <a href="#menu">Кофе</a>
+        <a href="#menu">Альтернатива</a>
+        <a href="#menu">Еда</a>
+        <a href="#menu">Зерно</a>
+      </div>
+      <div class="footer__col">
+        <h4>Партнёрам</h4>
+        <a href="mailto:partners@brae.coffee?subject=Оптовые%20заказы">Оптовые заказы</a>
+        <a href="mailto:partners@brae.coffee?subject=Франшиза">Франшиза</a>
+        <a href="mailto:jobs@brae.coffee">Вакансии</a>
+      </div>
+    </div>
+    <div class="footer__sub">
+      <span>© 2019–2026 Brae Coffee</span>
+      <span>Заказ, бонусы и кофейни в одном маршруте</span>
+    </div>
+  </footer>
+
+</div><!-- /view-site -->
+
+<!-- ══════════════════════════════════════════
+     TG MINI APP
+     ══════════════════════════════════════════ -->
+<div id="view-app" class="view view--app">
+  <div class="app-stage">
+
+    <!-- Nav hint -->
+    <div class="app-nav-hint">
+      <strong>TG Mini App · заказ и бонусы</strong>
+      <div class="app-nav-btns" id="appNavBtns">
+        <button class="app-nav-btn is-active" data-screen="home">Главная</button>
+        <button class="app-nav-btn" data-screen="menu">Меню</button>
+        <button class="app-nav-btn" data-screen="drink">Напиток</button>
+        <button class="app-nav-btn" data-screen="cart">Корзина</button>
+        <button class="app-nav-btn" data-screen="checkout">Оформление</button>
+        <button class="app-nav-btn" data-screen="status">Статус</button>
+        <button class="app-nav-btn" data-screen="bonus">Бонусы</button>
+        <button class="app-nav-btn" data-screen="profile">Профиль</button>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="phone" data-screen="home">
+      <div class="phone__notch"></div>
+      <div class="phone__statusbar">
+        <span>9:41</span>
+        <div class="phone__statusbar-icons">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2" height="4" rx=".4"/><rect x="4" y="4" width="2" height="6" rx=".4"/><rect x="8" y="2" width="2" height="8" rx=".4"/><rect x="12" y="0" width="2" height="10" rx=".4"/></svg>
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 4Q8-1 15 4M3.5 6.5Q8 2.5 12.5 6.5M6 8.5Q8 7 10 8.5"/></svg>
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1"><rect x=".5" y=".5" width="18" height="9" rx="2"/><rect x="2" y="2" width="13" height="6" rx=".5" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="phone__screen">
+
+        <!-- ── HOME ── -->
+        <div class="app-screen is-active" id="screen-home">
+          <div class="app-head">
+            <div class="app-flex">
+              <div class="home-greeting">Доброе утро,</div>
+              <div class="home-name">Александр</div>
+            </div>
+            <button class="home-bell">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+          </div>
+
+          <!-- Два пути — главные тайлы -->
+          <div class="home-paths">
+            <div class="home-paths__label">Что сделаем?</div>
+
+            <!-- Главный сценарий: заказ -->
+            <div class="home-path home-path--order" data-goto="menu">
+              <div class="hpo-left">
+                <div class="hpo-label">Быстрый заказ</div>
+                <div class="hpo-title">Заказать кофе<br><i>на ходу</i></div>
+                <div class="hpo-sub">Будет готов, когда придёте · 7 мин</div>
+              </div>
+              <div class="hpo-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <!-- Сценарий лояльности -->
+            <div class="home-path home-path--bonus" data-goto="bonus">
+              <div class="hpb-left">
+                <div class="hpb-ico">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </div>
+                <div>
+                  <div class="hpb-title">QR-карта бонусов</div>
+                  <div class="hpb-sub">7 из 10 · осталось 3 чашки</div>
+                </div>
+              </div>
+              <div class="hpb-arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reorder -->
+          <div class="reorder" data-goto="drink">
+            <div class="reorder__thumb"></div>
+            <div class="reorder__body">
+              <div class="reorder__label">повторить последний</div>
+              <div class="reorder__name">Флэт-уайт, овсяное</div>
+              <div class="reorder__meta">Patriarshie · 7 мин</div>
+            </div>
+            <span class="reorder__cta">260&nbsp;₽</span>
+          </div>
+
+          <!-- Today -->
+          <div class="home-section">
+            <div class="home-section-head">
+              <h3>Сегодня в баре</h3>
+              <button class="text-action" type="button" data-goto="menu">Все →</button>
+            </div>
+            <div class="mini-cards">
+              <div class="mini-card" data-goto="drink">
+                <div class="mini-card__img bg-c3"><span class="mini-card__tag">new</span></div>
+                <div class="mini-card__name">Раф «Облепиха»</div>
+                <div class="mini-card__price">390 ₽</div>
+              </div>
+              <div class="mini-card" data-goto="drink">
+                <div class="mini-card__img bg-c6"></div>
+                <div class="mini-card__name">V60 Эфиопия</div>
+                <div class="mini-card__price">320 ₽</div>
+              </div>
+              <div class="mini-card" data-goto="drink">
+                <div class="mini-card__img bg-c4"></div>
+                <div class="mini-card__name">Бамбл грейп</div>
+                <div class="mini-card__price">340 ₽</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MENU ── -->
+        <div class="app-screen" id="screen-menu">
+          <div class="app-head app-head--page">
+            <button class="app-head__back" data-goto="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="app-head__title">Меню</span>
+            <div class="app-head__right"></div>
+          </div>
+          <div class="app-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="menuSearch" placeholder="Найти напиток" aria-label="Поиск по меню">
+          </div>
+          <div class="chips">
+            <button class="chip is-active">Все</button>
+            <button class="chip">Кофе</button>
+            <button class="chip">Альтернатива</button>
+            <button class="chip">Не кофе</button>
+            <button class="chip">Еда</button>
+          </div>
+          <div class="menu-list">
+            <div class="m-item" data-goto="drink">
+              <div class="m-item__img bg-c2"></div>
+              <div class="m-item__body"><div class="m-item__name">Флэт-уайт</div><div class="m-item__sub">180 мл · двойной шот</div><div class="m-item__price">260 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+            <div class="m-item" data-goto="drink">
+              <div class="m-item__img bg-c3"></div>
+              <div class="m-item__body"><div class="m-item__name">Раф «Облепиха»</div><div class="m-item__sub">сезон · новинка</div><div class="m-item__price">390 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+            <div class="m-item" data-goto="drink">
+              <div class="m-item__img bg-c6"></div>
+              <div class="m-item__body"><div class="m-item__name">V60 Эфиопия</div><div class="m-item__sub">250 мл · фильтр</div><div class="m-item__price">320 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+            <div class="m-item" data-goto="drink">
+              <div class="m-item__img bg-c4"></div>
+              <div class="m-item__body"><div class="m-item__name">Бамбл с грейпфрутом</div><div class="m-item__sub">500 мл · со льдом</div><div class="m-item__price">340 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+            <div class="m-item">
+              <div class="m-item__img bg-c9"></div>
+              <div class="m-item__body"><div class="m-item__name">Матча латте</div><div class="m-item__sub">300 мл · Удзи</div><div class="m-item__price">340 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+            <div class="m-item">
+              <div class="m-item__img bg-c8"></div>
+              <div class="m-item__body"><div class="m-item__name">Круассан с маслом</div><div class="m-item__sub">свежий, 06:00</div><div class="m-item__price">180 ₽</div></div>
+              <button class="m-item__add">+</button>
+            </div>
+          </div>
+          <div class="empty-state" id="menuEmpty" aria-live="polite">
+            <strong>Такого напитка нет в витрине</strong>
+            <span>Проверьте написание или выберите категорию. Бариста всё равно сможет подсказать замену на стойке.</span>
+          </div>
+        </div>
+
+        <!-- ── DRINK DETAIL ── -->
+        <div class="app-screen" id="screen-drink">
+          <div class="drink-hero bg-c3">
+            <button class="drink-hero__back" data-goto="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="drink-hero__fav"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <span class="drink-hero__tag">новинка · сезон</span>
+          </div>
+          <div class="drink-body">
+            <div class="drink-body__top">
+              <h2>Раф «Облепиха&nbsp;&amp; тимьян»</h2>
+              <span class="drink-body__price">390&nbsp;₽</span>
+            </div>
+            <p class="drink-body__desc">Тёплая ягодная кислинка, лёгкая травянистость тимьяна и шелковистая сливочная пенка.</p>
+            <div class="opt-group">
+              <div class="opt-group__label">Размер</div>
+              <div class="opts">
+                <button class="opt">S · 200<small>мл</small></button>
+                <button class="opt is-active">M · 300<small>мл</small></button>
+                <button class="opt">L · 400<small>мл</small></button>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group__label">Молоко <span class="opt-group__note">все без доплаты</span></div>
+              <div class="opts">
+                <button class="opt is-active">коровье</button>
+                <button class="opt">овсяное</button>
+                <button class="opt">кокос</button>
+                <button class="opt">миндаль</button>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group__label">Дополнительно</div>
+              <div class="opts">
+                <button class="opt-addon">+ шот <em>+60</em></button>
+                <button class="opt-addon is-active">+ тимьян <em>0</em></button>
+                <button class="opt-addon">+ корица <em>0</em></button>
+                <button class="opt-addon">+ сироп <em>+40</em></button>
+              </div>
+            </div>
+          </div>
+          <div class="drink-foot">
+            <div class="qty">
+              <button>−</button>
+              <span>1</span>
+              <button>+</button>
+            </div>
+            <button class="app-btn app-btn--terra app-btn--grow" type="button" data-goto="cart">
+              В корзину · 390&nbsp;₽
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── CART ── -->
+        <div class="app-screen" id="screen-cart">
+          <div class="app-head app-head--page">
+            <button class="app-head__back" data-goto="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="app-head__title">Корзина</span>
+            <button class="app-head__action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg></button>
+          </div>
+          <div class="cart-list">
+            <div class="cart-item">
+              <div class="cart-item__img bg-c3"></div>
+              <div class="cart-item__body">
+                <div class="cart-item__name">Раф «Облепиха»</div>
+                <div class="cart-item__opts">M · овсяное · +тимьян</div>
+                <div class="cart-item__row">
+                  <div class="qty qty--sm"><button>−</button><span>1</span><button>+</button></div>
+                  <span class="cart-item__price">390&nbsp;₽</span>
+                </div>
+              </div>
+            </div>
+            <div class="cart-item">
+              <div class="cart-item__img bg-c2"></div>
+              <div class="cart-item__body">
+                <div class="cart-item__name">Флэт-уайт</div>
+                <div class="cart-item__opts">180 мл · овсяное</div>
+                <div class="cart-item__row">
+                  <div class="qty qty--sm"><button>−</button><span>2</span><button>+</button></div>
+                  <span class="cart-item__price">520&nbsp;₽</span>
+                </div>
+              </div>
+            </div>
+            <div class="cart-item">
+              <div class="cart-item__img bg-c8"></div>
+              <div class="cart-item__body">
+                <div class="cart-item__name">Круассан с маслом</div>
+                <div class="cart-item__opts">свежая выпечка</div>
+                <div class="cart-item__row">
+                  <div class="qty qty--sm"><button>−</button><span>1</span><button>+</button></div>
+                  <span class="cart-item__price">180&nbsp;₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cart-footer">
+            <div class="promo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <input id="promoInput" placeholder="Промокод" aria-label="Промокод" aria-describedby="promoError">
+              <button class="promo-apply" type="button" id="promoApply">Применить</button>
+            </div>
+            <div class="inline-error" id="promoError" aria-live="polite">
+              <span>Промокод не найден. Попробуйте BRAE15.</span>
+            </div>
+            <div class="totals">
+              <div class="totals__row"><span>Подытог</span><span>1 090 ₽</span></div>
+              <div class="totals__row"><span>Бонусами (240 баллов)</span><span class="totals__neg">−100 ₽</span></div>
+              <div class="totals__row totals__row--final"><span>Итого</span><strong>990 ₽</strong></div>
+            </div>
+            <button class="app-btn app-btn--primary app-btn--full" data-goto="checkout">
+              К оформлению
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── CHECKOUT ── -->
+        <div class="app-screen" id="screen-checkout">
+          <div class="app-head app-head--page">
+            <button class="app-head__back" data-goto="cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="app-head__title">Оформление</span>
+            <div class="app-head__right"></div>
+          </div>
+          <div class="checkout-body">
+            <div class="seg">
+              <button class="seg-btn is-active">Самовывоз</button>
+              <button class="seg-btn">Доставка</button>
+            </div>
+            <div class="ch-block">
+              <div class="ch-block__head">Кофейня</div>
+              <button class="ch-pick">
+                <div><strong>Brae · Patriarshie</strong><span>Б. Патриарший 8 · 0.4 км</span></div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div class="ch-block">
+              <div class="ch-block__head">Когда забрать</div>
+              <div class="time-row">
+                <button class="time-pill is-active">через 7 мин</button>
+                <button class="time-pill">12:00</button>
+                <button class="time-pill">12:30</button>
+                <button class="time-pill">13:00</button>
+              </div>
+            </div>
+            <div class="ch-block">
+              <div class="ch-block__head">Оплата</div>
+              <div class="pay-row">
+                <button class="pay-pill is-active">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  MIR ··4729
+                </button>
+                <button class="pay-pill">SBP</button>
+                <button class="pay-pill">Apple Pay</button>
+              </div>
+            </div>
+            <div class="ch-block">
+              <div class="ch-block__head">Комментарий</div>
+              <textarea class="ch-textarea" placeholder="например: написать имя на стакане"></textarea>
+            </div>
+          </div>
+          <div class="checkout-foot">
+            <div class="checkout-total">
+              <span>К оплате</span>
+              <strong>990&nbsp;₽</strong>
+            </div>
+            <button class="app-btn app-btn--terra app-btn--full" type="button" id="payButton">
+              Оплатить 990&nbsp;₽
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STATUS ── -->
+        <div class="app-screen" id="screen-status">
+          <div class="status-hero">
+            <div class="status-ring">
+              <svg width="110" height="110" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(245,239,230,.12)" stroke-width="3"/>
+                <circle cx="55" cy="55" r="48" fill="none" stroke="#F5EFE6" stroke-width="3" stroke-dasharray="301" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+              </svg>
+              <div class="status-icon-wrap">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
+              </div>
+            </div>
+            <h2>Готовим ваш заказ</h2>
+            <p>Brae · Patriarshie · ~5 мин</p>
+          </div>
+          <div class="status-body">
+            <div class="track">
+              <div class="track-step track-step--done">
+                <div class="track-dot"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.2"><polyline points="2 6 5 9 10 3"/></svg></div>
+                <div class="track-content"><strong>Оплачено</strong><em>11:42</em></div>
+              </div>
+              <div class="track-step track-step--active">
+                <div class="track-dot"><svg width="7" height="7" viewBox="0 0 8 8" fill="white"><circle cx="4" cy="4" r="3"/></svg></div>
+                <div class="track-content"><strong>Готовится</strong><em>сейчас</em></div>
+              </div>
+              <div class="track-step">
+                <div class="track-dot"></div>
+                <div class="track-content"><strong>Готов к выдаче</strong><em>~11:49</em></div>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-card__head"><span>Заказ №BR-2841</span><button class="text-action" type="button" data-goto="cart">Детали →</button></div>
+              <div class="status-card__items">
+                <div class="status-card__item">Раф «Облепиха» · M</div>
+                <div class="status-card__item">Флэт-уайт · ×2</div>
+                <div class="status-card__item">Круассан с маслом</div>
+              </div>
+              <div class="status-card__total"><span>Итого</span><strong>990 ₽</strong></div>
+            </div>
+            <button class="app-btn app-btn--ghost app-btn--full" data-goto="home">На главную</button>
+          </div>
+        </div>
+
+        <!-- ── BONUS ── -->
+        <div class="app-screen" id="screen-bonus">
+          <div class="app-head app-head--page">
+            <button class="app-head__back" data-goto="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="app-head__title">Бонусная карта</span>
+            <div class="app-head__right"></div>
+          </div>
+
+          <!-- QR Card -->
+          <div class="bonus-card">
+            <div class="bonus-card__head">
+              <span class="bonus-card__logo">Brae<em>.</em></span>
+              <span class="bonus-card__type">Premium</span>
+            </div>
+            <div class="bonus-qr-area">
+              <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="9" width="54" height="54" stroke="#2A1B10" stroke-width="5.5" rx="4"/><rect x="20" y="20" width="32" height="32" fill="#2A1B10" rx="2"/>
+                <rect x="117" y="9" width="54" height="54" stroke="#2A1B10" stroke-width="5.5" rx="4"/><rect x="128" y="20" width="32" height="32" fill="#2A1B10" rx="2"/>
+                <rect x="9" y="117" width="54" height="54" stroke="#2A1B10" stroke-width="5.5" rx="4"/><rect x="20" y="128" width="32" height="32" fill="#2A1B10" rx="2"/>
+                <rect x="78" y="9" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="88" y="9" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="98" y="9" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="20" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="98" y="20" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="30" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="88" y="30" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="98" y="30" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="78" width="24" height="24" fill="#C8553D" rx="3"/><rect x="82" y="82" width="16" height="16" fill="#2A1B10" rx="2"/>
+                <rect x="117" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="128" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="138" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="148" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="158" y="78" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="117" y="88" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="138" y="88" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="158" y="88" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="117" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="128" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="138" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="148" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="158" y="98" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="9" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="20" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="40" y="78" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="50" y="78" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="9" y="88" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="30" y="88" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="50" y="88" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="9" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="20" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="30" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="40" y="98" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="50" y="98" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="117" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="88" y="117" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="98" y="117" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="128" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="98" y="128" width="7" height="7" fill="#2A1B10" rx="1"/>
+                <rect x="78" y="138" width="7" height="7" fill="#2A1B10" rx="1"/><rect x="88" y="138" width="7" height="7" fill="#2A1B10" rx="1"/>
+              </svg>
+            </div>
+            <div class="bonus-card__info">
+              <div class="bci-field"><small>Тип карты</small><strong>Premium card</strong></div>
+              <div class="bci-field"><small>Номер карты</small><strong>4601 6274 7803</strong></div>
+            </div>
+            <div class="bonus-card__footer">
+              <span class="bonus-card__footer-label">Доступно бонусов</span>
+              <span class="bonus-card__footer-num">240 <span>баллов</span></span>
+            </div>
+          </div>
+
+          <!-- Stamps -->
+          <div class="bonus-stamps">
+            <div class="bonus-stamps__head">
+              <span>Чашки до подарка</span>
+              <em>7 из 10</em>
+            </div>
+            <div class="bonus-stamps-grid">
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp filled"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".3"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".3"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="b-stamp gift"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20 12v8H4v-8M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+            </div>
+          </div>
+
+          <!-- History -->
+          <div class="bonus-hist">
+            <div class="bonus-hist__title">История начислений</div>
+            <div class="hist-item">
+              <div class="hist-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="hist-body"><strong>Раф «Облепиха»</strong><span>Patriarshie · сегодня 11:49</span></div>
+              <span class="hist-pts plus">+39</span>
+            </div>
+            <div class="hist-item">
+              <div class="hist-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="hist-body"><strong>Флэт-уайт ×2</strong><span>Khamovniki · вчера 09:17</span></div>
+              <span class="hist-pts plus">+52</span>
+            </div>
+            <div class="hist-item">
+              <div class="hist-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+              <div class="hist-body"><strong>Списание</strong><span>Kitay-Gorod · 16 мая</span></div>
+              <span class="hist-pts minus">−100</span>
+            </div>
+            <div class="hist-item">
+              <div class="hist-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></div>
+              <div class="hist-body"><strong>V60 Эфиопия</strong><span>Patriarshie · 15 мая</span></div>
+              <span class="hist-pts plus">+32</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROFILE ── -->
+        <div class="app-screen" id="screen-profile">
+          <div class="app-head app-head--page">
+            <button class="app-head__back" data-goto="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="app-head__title">Профиль</span>
+            <button class="app-head__action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9z"/></svg></button>
+          </div>
+          <div class="profile-head">
+            <div class="profile-ava">АП</div>
+            <div class="profile-name">Александр Пивоваров</div>
+            <div class="profile-sub">Brae Member · с марта 2024</div>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat"><strong>240</strong><span>бонусов</span></div>
+            <div class="profile-stat"><strong>42</strong><span>заказа</span></div>
+            <div class="profile-stat"><strong>17%</strong><span>скидка</span></div>
+          </div>
+          <div class="profile-list">
+            <button class="profile-row" data-goto="bonus">
+              <div class="profile-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+              <div class="profile-row-body"><div class="profile-row-name">Бонусная карта</div></div>
+              <span class="profile-row-badge">240 баллов</span>
+              <svg class="profile-row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="profile-row">
+              <div class="profile-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="profile-row-body"><div class="profile-row-name">История заказов</div></div>
+              <span class="profile-row-badge">42</span>
+              <svg class="profile-row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="profile-row">
+              <div class="profile-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+              <div class="profile-row-body"><div class="profile-row-name">Любимые напитки</div></div>
+              <span class="profile-row-badge">5</span>
+              <svg class="profile-row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="profile-row">
+              <div class="profile-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              <div class="profile-row-body"><div class="profile-row-name">Способы оплаты</div></div>
+              <svg class="profile-row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="profile-row">
+              <div class="profile-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+              <div class="profile-row-body"><div class="profile-row-name">Поддержка</div></div>
+              <svg class="profile-row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /phone__screen -->
+
+      <!-- TABBAR -->
+      <nav class="phone__tabbar">
+        <button class="tab-btn is-active" data-goto="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="tab-btn" data-goto="menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
+          <span>Меню</span>
+        </button>
+        <button class="tab-btn tab-btn--cart" data-goto="cart">
+          <div class="tab-cart-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="tab-badge">3</span>
+          </div>
+          <span>Корзина</span>
+        </button>
+        <button class="tab-btn" data-goto="bonus">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12v8H4v-8M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span>Бонусы</span>
+        </button>
+        <button class="tab-btn" data-goto="profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Профиль</span>
+        </button>
+      </nav>
+
+    </div><!-- /phone -->
+  </div><!-- /app-stage -->
+</div><!-- /view-app -->
+
+<script>
+// ── MODE SWITCH ──
+const modeSwitch = document.getElementById('modeSwitch');
+const viewSite   = document.getElementById('view-site');
+const viewApp    = document.getElementById('view-app');
+
+function setMode(mode) {
+  document.querySelectorAll('.mode-btn').forEach(b =>
+    b.classList.toggle('is-active', b.dataset.mode === mode));
+  viewSite.classList.toggle('is-active', mode === 'site');
+  viewApp.classList.toggle('is-active',  mode === 'app');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+modeSwitch.addEventListener('click', e => {
+  const btn = e.target.closest('.mode-btn');
+  if (!btn) return;
+  setMode(btn.dataset.mode);
+});
+
+document.querySelectorAll('[data-open-mode]').forEach(trigger => {
+  trigger.addEventListener('click', () => setMode(trigger.dataset.openMode));
+});
+
+// ── SITE: MENU TABS ──
+document.getElementById('menuTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.menu-tab');
+  if (!tab) return;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('is-active'));
+  tab.classList.add('is-active');
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('is-active'));
+  document.getElementById('panel-' + tab.dataset.panel).classList.add('is-active');
+});
+
+// ── APP: SEARCH EMPTY STATE ──
+const menuSearch = document.getElementById('menuSearch');
+const menuEmpty = document.getElementById('menuEmpty');
+if (menuSearch && menuEmpty) {
+  menuSearch.addEventListener('input', () => {
+    const query = menuSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+    document.querySelectorAll('#screen-menu .m-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const isVisible = !query || text.includes(query);
+      item.classList.toggle('is-hidden', !isVisible);
+      if (isVisible) visibleCount += 1;
+    });
+    menuEmpty.classList.toggle('is-visible', visibleCount === 0);
+  });
+}
+
+// ── APP: SCREEN NAVIGATION ──
+function goTo(name) {
+  const phone = document.querySelector('.phone');
+  if (phone) phone.dataset.screen = name;
+  // screens
+  document.querySelectorAll('.app-screen').forEach(s =>
+    s.classList.toggle('is-active', s.id === 'screen-' + name));
+  // tabbar
+  document.querySelectorAll('.tab-btn[data-goto]').forEach(b => {
+    const match = b.dataset.goto === name || (name === 'drink' && b.dataset.goto === 'menu');
+    b.classList.toggle('is-active', match);
+  });
+  // top nav hint
+  document.querySelectorAll('.app-nav-btn').forEach(b =>
+    b.classList.toggle('is-active', b.dataset.screen === name));
+  // scroll to top
+  const active = document.getElementById('screen-' + name);
+  if (active) active.scrollTop = 0;
+}
+
+// All [data-goto] elements
+document.querySelectorAll('[data-goto]').forEach(el => {
+  el.addEventListener('click', () => goTo(el.dataset.goto));
+});
+
+// App nav hint buttons
+document.getElementById('appNavBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.app-nav-btn');
+  if (btn) goTo(btn.dataset.screen);
+});
+
+// ── SITE opt toggles (single-select rows) ──
+document.querySelectorAll('.opts').forEach(group => {
+  group.addEventListener('click', e => {
+    const opt = e.target.closest('.opt, .opt-addon');
+    if (!opt) return;
+    const isAddon = opt.classList.contains('opt-addon');
+    if (isAddon) {
+      opt.classList.toggle('is-active');
+    } else {
+      group.querySelectorAll('.opt').forEach(o => o.classList.remove('is-active'));
+      opt.classList.add('is-active');
+    }
+  });
+});
+
+// ── Seg buttons ──
+document.querySelectorAll('.seg').forEach(seg => {
+  seg.addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    seg.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+  });
+});
+
+// ── Chips ──
+document.querySelectorAll('.chips').forEach(group => {
+  group.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    group.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
+    chip.classList.add('is-active');
+  });
+});
+
+// ── Time / Pay pills ──
+['time-row', 'pay-row'].forEach(cls => {
+  document.querySelectorAll('.' + cls).forEach(row => {
+    row.addEventListener('click', e => {
+      const pill = e.target.closest('.time-pill, .pay-pill');
+      if (!pill) return;
+      row.querySelectorAll('.time-pill, .pay-pill').forEach(p => p.classList.remove('is-active'));
+      pill.classList.add('is-active');
+    });
+  });
+});
+
+// ── APP: PROMO ERROR / SUCCESS STATE ──
+const promoInput = document.getElementById('promoInput');
+const promoApply = document.getElementById('promoApply');
+const promoError = document.getElementById('promoError');
+if (promoInput && promoApply && promoError) {
+  promoApply.addEventListener('click', () => {
+    const code = promoInput.value.trim().toUpperCase();
+    const accepted = code === 'BRAE15';
+    promoInput.setAttribute('aria-invalid', accepted ? 'false' : 'true');
+    promoError.classList.add('is-visible');
+    promoError.classList.toggle('is-success', accepted);
+    promoError.querySelector('span').textContent = accepted
+      ? 'Промокод BRAE15 применён. Скидка уже учтена в заказе.'
+      : 'Промокод не найден. Попробуйте BRAE15.';
+  });
+}
+
+// ── PAYMENT LOADING STATE ──
+const payButton = document.getElementById('payButton');
+if (payButton) {
+  payButton.addEventListener('click', () => {
+    payButton.disabled = true;
+    payButton.classList.add('is-loading');
+    window.setTimeout(() => {
+      payButton.disabled = false;
+      payButton.classList.remove('is-loading');
+      goTo('status');
+    }, 650);
+  });
+}
+
+// ── SCROLL REVEAL — IntersectionObserver ──
+(function () {
+  const THRESHOLD = 0.12;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // fire once
+      }
+    });
+  }, { threshold: THRESHOLD, rootMargin: '0px 0px -40px 0px' });
+
+  // Observe all data-reveal elements
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  // Eyebrow lines (section title decorators)
+  const eyebrowObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        eyebrowObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.eyebrow').forEach(el => eyebrowObs.observe(el));
+
+  // Loyalty card float trigger
+  const loyCard = document.querySelector('.loy-card');
+  if (loyCard) {
+    const loyObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        loyCard.classList.toggle('is-floating', entry.isIntersecting);
+      });
+    }, { threshold: 0.3 });
+    loyObs.observe(loyCard);
+  }
+
+  // Menu items — stagger reveal per row
+  const menuObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.menu-item');
+        items.forEach((item, i) => {
+          item.style.animationDelay = (i * 45) + 'ms';
+          item.classList.add('is-visible');
+        });
+        menuObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.menu-grid').forEach(grid => menuObs.observe(grid));
+
+  // ── HERO PARALLAX — subtle background shift on scroll ──
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrolled = window.scrollY;
+        const heroHeight = hero.offsetHeight;
+        if (scrolled < heroHeight * 1.2) {
+          const pct = scrolled / heroHeight;
+          // Move bg up at 40% of scroll speed — gentle parallax
+          hero.style.setProperty('--parallax-y', (pct * 40).toFixed(1) + 'px');
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
